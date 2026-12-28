@@ -89,6 +89,9 @@
 
     font-family:var(--serif); color:var(--ink); line-height:1.6;
     font-size:16px; -webkit-font-smoothing:antialiased;
+    /* absorbs the -8px bleed on row/semester hover highlights, so they
+       reach the container edge without overflowing it */
+    padding:0 8px;
   }
   .tp[data-dark]{
     --surface:#191919; --panel:#201f1e; --line:#35332f; --track:#2c2a27;
