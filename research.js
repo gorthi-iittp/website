@@ -118,9 +118,9 @@ var PITCH = [
 
 var LAB = {
   name:  'SAMIP Laboratory',
-  /* &#2360;&#2350;&#2368;&#2346; is the Devanagari for samipa.
+  /* &#2360;&#2350;&#2368;&#2346; is the Devanagari for samip.
      Delete it from the line below if you would rather not have it. */
-  gloss: '&#2360;&#2350;&#2368;&#2346; &middot; <i>sam&#299;pa</i>, Sanskrit for &ldquo;near&rdquo;',
+  gloss: '&#2360;&#2350;&#2368;&#2346; &middot; <i>sam&#299;p</i>, Sanskrit for &ldquo;near&rdquo;',
   text:  'Signal Analysis and Medical Image Processing, Department of Electrical '
        + 'Engineering, IIT Tirupati. The lab&rsquo;s work is about narrowing the '
        + 'distance between a method that works in a paper and one that works in a clinic.',
