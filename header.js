@@ -14,8 +14,10 @@
    doing it this way rather than placing an image on each page.
 
    NAME / LINE1 / LINE2   the text on the left.
-   MARK                   the SAMIP mark shown on the right; set it to
-                          '' to show no mark.
+   MARK_FULL              the full lockup, shown on the right on screens
+                          wide enough for its two lines to be legible.
+   MARK                   the mark alone, used in its place on phones.
+                          Set either to '' to show nothing there.
    HOME                   where the header links to; '' for no link.
    RULE                   true draws a hairline under the header.
 
@@ -30,11 +32,15 @@
 
 /* ========================= EDIT FROM HERE ========================= */
 
-var NAME  = 'Subrahmanyam Gorthi';
-var LINE1 = 'Associate Professor, Department of Electrical Engineering';
-var LINE2 = 'Indian Institute of Technology Tirupati';
+/* Leave all three empty for the lockup on its own, which is how the
+   header stands now. Fill any of them in and the text block returns to
+   the left of the lockup, which then sizes down to share the row.      */
+var NAME  = '';
+var LINE1 = '';
+var LINE2 = '';
 
-var MARK  = 'https://gorthi-iittp.github.io/website/logo/samip-lockup.svg';
+var MARK_FULL = 'https://gorthi-iittp.github.io/website/logo/samip-full-lockup.svg';
+var MARK      = 'https://gorthi-iittp.github.io/website/logo/samip-lockup.svg';
 var HOME  = '/';          /* '' for no link */
 var RULE  = true;
 
@@ -56,16 +62,27 @@ var LINE  = '#E4E2DD';    /* the hairline        */
     -webkit-font-smoothing:antialiased;
   }
   #sg-header *{box-sizing:border-box;}
+  /* with no name beside it, the lockup sits left and may run larger */
+  #sg-header.sg-solo{justify-content:flex-start;}
+  #sg-header.sg-solo .sg-mark-full{height:clamp(58px,9.5vw,104px);}
+  #sg-header.sg-solo .sg-mark-small{height:46px;}
   #sg-header a.sg-wrap{display:contents;text-decoration:none;color:inherit;}
-  .sg-name{font-size:clamp(23px,3.5vw,42px); font-weight:700; color:var(--ink);
-           line-height:1.1; letter-spacing:-.015em;}
-  .sg-sub{font-size:clamp(12px,1.45vw,16.5px); font-weight:500; color:var(--sub);
-          line-height:1.38; margin-top:clamp(4px,.7vw,9px);}
-  .sg-mark{height:clamp(32px,5.2vw,64px); width:auto; display:block; flex:none;}
-  @media (max-width:560px){
-    /* on a phone the mark drops under the name rather than squeezing it */
+  /* sized so the name block and the full lockup sit on ONE row inside a
+     940px page: name block ~385px + gap + lockup ~490px                */
+  .sg-name{font-size:clamp(20px,2.9vw,30px); font-weight:700; color:var(--ink);
+           line-height:1.12; letter-spacing:-.012em;}
+  .sg-sub{font-size:clamp(11.5px,1.4vw,13.5px); font-weight:500; color:var(--sub);
+          line-height:1.4; margin-top:5px;}
+  /* the full lockup needs height for its two lines to stay readable:
+     the expansion sets at about 0.24 of the lockup's height            */
+  .sg-mark-full{height:clamp(52px,6.6vw,70px); width:auto; display:block; flex:none;}
+  .sg-mark-small{display:none; height:38px; width:auto; flex:none;}
+  @media (max-width:800px){
+    /* below this the lockup's two lines fall under 14px, so the mark
+       alone takes over and the expansion is left to the page text */
+    .sg-mark-full{display:none;}
+    .sg-mark-small{display:block;}
     #sg-header{gap:14px;}
-    .sg-mark{height:38px;}
   }
 `;
 
@@ -90,9 +107,22 @@ var LINE  = '#E4E2DD';    /* the hairline        */
       (MOUNT || document.body).appendChild(root);
     }
 
-    var inner = '<div><div class="sg-name">' + esc(NAME) + '</div>'
-              + '<div class="sg-sub">' + esc(LINE1) + '<br>' + esc(LINE2) + '</div></div>'
-              + (MARK ? '<img class="sg-mark" src="' + esc(MARK) + '" alt="SAMIP Laboratory">' : '');
+    var hasText = !!(NAME || LINE1 || LINE2);
+    root.className = hasText ? '' : 'sg-solo';
+
+    var inner = (hasText
+                  ? '<div>'
+                    + (NAME ? '<div class="sg-name">' + esc(NAME) + '</div>' : '')
+                    + (LINE1 || LINE2
+                        ? '<div class="sg-sub">' + esc(LINE1)
+                          + (LINE1 && LINE2 ? '<br>' : '') + esc(LINE2) + '</div>'
+                        : '')
+                    + '</div>'
+                  : '')
+              + (MARK_FULL ? '<img class="sg-mark-full" src="' + esc(MARK_FULL)
+                   + '" alt="SAMIP \u2014 Signal Analysis and Medical Image Processing Lab">' : '')
+              + (MARK ? '<img class="sg-mark-small" src="' + esc(MARK)
+                   + '" alt="SAMIP Laboratory">' : '');
 
     root.innerHTML = HOME
       ? '<a class="sg-wrap" href="' + esc(HOME) + '">' + inner + '</a>'
