@@ -68,7 +68,9 @@
   /* ---------- lab card ---------- */
   .rp-lab{border-left:3px solid var(--t1);background:var(--panel);
           padding:16px 20px;margin:26px 0 8px;max-width:40em;border-radius:0 4px 4px 0;}
-  .rp-logo{display:block;width:250px;height:auto;margin:0 0 13px;}
+  .rp-head{margin:0 0 34px;}
+  .rp-lockup-full{display:block;width:100%;max-width:780px;height:auto;}
+  .rp-lockup-mark{display:none;width:100%;max-width:290px;height:auto;}
   .rp-labname{font-size:18px;font-weight:600;letter-spacing:-.005em;margin-bottom:3px;}
   .rp-labname span{font-weight:400;color:var(--ink3);font-size:15.5px;}
   .rp-labtext{font-size:16px;color:var(--ink2);line-height:1.55;}
@@ -97,6 +99,12 @@
   .rp-more span{font-family:var(--sans);font-size:13px;color:var(--ink3);
                 display:block;font-weight:400;margin-top:1px;}
 
+  @media (max-width:700px){
+    /* the two-line expansion stops being legible once the lockup is this
+       narrow, so fall back to the mark alone */
+    .rp-lockup-full{display:none;}
+    .rp-lockup-mark{display:block;}
+  }
   @media (max-width:620px){
     .rp-h1{font-size:28px;}
     .rp-lede{font-size:16.5px;}
@@ -118,17 +126,16 @@ var PITCH = [
 ];
 
 var LAB = {
-  /* the mark; set logo to '' to fall back to the name set as text */
+  /* the lockup at the top of the page, and the mark used in its place
+     on narrow screens. Set lockup to '' to show no header mark.      */
+  lockup:'https://gorthi-iittp.github.io/website/logo/samip-full-lockup.svg',
   logo:  'https://gorthi-iittp.github.io/website/logo/samip-lockup.svg',
-  name:  'SAMIP Laboratory',
-  /* &#2360;&#2350;&#2368;&#2346; is the Devanagari for samip.
-     Delete it from the line below if you would rather not have it. */
-  gloss: '&#2360;&#2350;&#2368;&#2346;&#2381; &middot; <i>sam&#299;p</i>, from Sanskrit, &ldquo;near&rdquo;',
+  name:  'SAMIP \u2014 Signal Analysis and Medical Image Processing Lab',
   text:  'Signal Analysis and Medical Image Processing, Department of Electrical '
        + 'Engineering, IIT Tirupati. The lab&rsquo;s work is about narrowing the '
        + 'distance between a method that works in a paper and one that works in a clinic.',
-  /* Remove this line in a year or two, once old links have faded. */
-  former:'Formerly the Signal Processing and Computer Vision (SPCV) Laboratory.'
+  /* Put a sentence here to show a note under the lab text; empty shows none. */
+  former:''
 };
 
 var THEMES = [
@@ -238,16 +245,18 @@ var LINKS = [
   function build(root){
     var h = [];
 
+    if (LAB.lockup) {
+      h.push('<div class="rp-head">'
+        + '<img class="rp-lockup-full" src="' + LAB.lockup + '" alt="' + LAB.name + '">'
+        + '<img class="rp-lockup-mark" src="' + LAB.logo + '" alt="' + LAB.name + '">'
+        + '</div>');
+    }
     h.push('<h1 class="rp-h1">Research</h1>');
     PITCH.forEach(function(p,i){
       h.push('<p class="rp-lede' + (i ? ' sub' : '') + '">' + p + '</p>');
     });
 
     h.push('<div class="rp-lab">'
-         + (LAB.logo
-             ? '<img class="rp-logo" src="' + LAB.logo + '" alt="' + LAB.name + '">'
-               + '<div class="rp-labname"><span>' + LAB.gloss + '</span></div>'
-             : '<div class="rp-labname">' + LAB.name + ' <span>' + LAB.gloss + '</span></div>')
          + '<div class="rp-labtext">' + LAB.text + '</div>'
          + (LAB.former ? '<div class="rp-former">' + LAB.former + '</div>' : '')
          + '</div>');
