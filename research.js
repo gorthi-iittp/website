@@ -63,10 +63,11 @@
   .rp a:hover{text-decoration:underline;}
 
   /* ---------- masthead ---------- */
-  .rp-h1{font-size:34px;font-weight:400;letter-spacing:-.012em;margin:0 0 14px;
-         line-height:1.18;}
-  .rp-lede{font-size:17.5px;line-height:1.6;color:var(--ink);max-width:40em;margin:0 0 14px;}
-  .rp-lede.sub{font-size:16.5px;color:var(--ink2);}
+  .rp-h1{font-family:var(--serif);font-size:34px;font-weight:400;letter-spacing:-.012em;
+         margin:0 0 9px;line-height:1.18;color:var(--ink);}
+  .rp-lede{font-size:17px;line-height:1.62;color:var(--ink2);max-width:720px;
+           margin:0 0 13px;text-wrap:balance;}
+  .rp-lede.sub{font-size:16.5px;}
 
   /* ---------- lab card ---------- */
   .rp-lab{border-left:3px solid var(--t1);background:var(--panel);
@@ -77,13 +78,13 @@
   .rp-former{font-family:var(--sans);font-size:12.5px;color:var(--ink3);margin-top:7px;}
 
   /* ---------- themes ---------- */
-  .rp-sec{font-size:12.5px;font-family:var(--sans);font-weight:600;letter-spacing:.11em;
-          text-transform:uppercase;color:var(--ink3);margin:52px 0 0;
-          padding-bottom:9px;border-bottom:1px solid var(--line);}
-  .rp-theme{margin:30px 0 0;}
+  .rp-sec{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.01em;
+          color:var(--ink);margin:48px 0 4px;line-height:1.3;}
+  .rp-theme{margin:26px 0 0;}
   .rp-th{display:flex;align-items:baseline;gap:10px;margin-bottom:7px;}
   .rp-dot{width:8px;height:8px;border-radius:50%;flex:none;transform:translateY(-2px);}
-  .rp-th h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.008em;line-height:1.3;}
+  .rp-th h3{margin:0;font-family:var(--serif);font-size:17.5px;font-weight:600;
+            letter-spacing:-.008em;line-height:1.32;}
   .rp-body{font-size:16.5px;line-height:1.62;color:var(--ink2);max-width:40em;margin:0 0 11px;}
   .rp-papers{list-style:none;padding:0;margin:0 0 0 18px;max-width:42em;}
   .rp-papers li{font-family:var(--sans);font-size:13px;line-height:1.5;color:var(--ink2);
