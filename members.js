@@ -19,7 +19,7 @@
              header.js; change the logo there, not here.
    INTRO     the line under the page title.
 
-   CURRENT   everyone in the group now. Each is
+   CURRENT   everyone whose thesis or project is in progress. Each is
                [ degree, name, roll number, topic-or-"" ]
              Degree must be one of: PhD, MS, MTech, BTech.
              When someone finishes, move the line into the matching
@@ -142,7 +142,7 @@
   var INTRO  = "Students and project staff of the group, in the Department of "
              + "Electrical Engineering, IIT Tirupati.";
 
-  /* ---------- in the group now ---------- */
+  /* ---------- in progress ---------- */
   var CURRENT = [
     ["PhD",   "N Sateesh Kedarnath Kumar",     "EE26D506", ""],
     ["MS",    "Yeleswarapu L S S Vyshnavi",    "EE26S514", ""],
@@ -332,16 +332,16 @@
     h.push('<h1 class="gm-h1">Group Members</h1>');
     h.push('<p class="gm-lede">' + INTRO + ' ' + done + ' students have completed a thesis '
          + 'or project with the group since ' + since + ', and ' + CURRENT.length
-         + ' are with it now.</p>');
+         + ' more are in progress.</p>');
 
     h.push('<div class="gm-stats">' + STATS.map(function(s){
       return '<div class="gm-stat"><div class="gm-n">' + s[1] + '</div>'
            + '<div class="gm-c">' + LABEL[s[0]]
-           + '<em>' + nowCount(s[0]) + ' in the group now</em></div></div>';
+           + '<em>' + nowCount(s[0]) + ' in progress</em></div></div>';
     }).join('') + '</div>');
 
     /* --- in the group now --- */
-    h.push(section('In the group now'));
+    h.push(section('In progress'));
     h.push('<div class="gm-now">' + CURRENT.map(function(c){
       return '<div class="gm-nrow">'
         + '<div class="gm-deg" style="color:var(--' + SLOT[c[0]] + ')">'
