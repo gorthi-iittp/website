@@ -1,10 +1,10 @@
 /* =====================================================================
-   AWARDS PAGE  -  gorthi-iittp.github.io/website/awards.js
+   FUNDING PAGE  -  gorthi-iittp.github.io/website/funding.js
 
-   Loaded by two lines in the Weebly Awards page:
+   Loaded by two lines in the Weebly Funding page:
 
        <div id="aw"></div>
-       <script src="https://gorthi-iittp.github.io/website/awards.js?v=1"></script>
+       <script src="https://gorthi-iittp.github.io/website/funding.js?v=1"></script>
 
    ====================  HOW TO UPDATE  ================================
 
@@ -23,12 +23,6 @@
                  t:    the project title
                  note: anything extra, e.g. "6-month project" }
 
-   HONOURS   awards and recognitions - yours or a student's. Each is
-               { when: year, what: the award, who: awarding body,
-                 whom: the person, if not you,
-                 note: what it was for }
-             The section appears only when this list has something in
-             it, so an empty list costs nothing.
 
    Nothing below the "EDIT TO HERE" marker needs touching, ever.
    ===================================================================== */
@@ -62,13 +56,8 @@
   .aw-lede{font-size:17px;line-height:1.62;color:var(--ink2);max-width:720px;margin:0;
            text-wrap:balance;}
 
-  /* ---------- section headings ---------- */
-  .aw-sec{margin:44px 0 10px;}
-  .aw-sec h2{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.01em;
-             color:var(--ink);margin:0 0 5px;line-height:1.3;}
-  .aw-sec p{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink2);max-width:54ch;}
-
   /* ---------- entries ---------- */
+  .aw-list{margin-top:26px;}
   .aw-row{display:grid;grid-template-columns:152px 1fr;gap:4px 20px;
           padding:15px 8px;margin:0 -8px;border-radius:3px;
           border-bottom:1px solid var(--line);}
@@ -94,7 +83,7 @@
 
   var HEADER = "https://gorthi-iittp.github.io/website/header.js?v=2";
 
-  var INTRO  = "Research funding and recognitions.";
+  var INTRO  = "Research grants and fellowships supporting this work.";
 
   var GRANTS = [
 
@@ -132,16 +121,6 @@
 
   ];
 
-  /* Awards and recognitions. Empty for now - the section is hidden until
-     there is something in it. One entry looks like this:
-
-       { when:"2021", what:"Best M.S. Thesis Award",
-         who:"IIT Tirupati", whom:"Spoorthi GE",
-         note:"Novel Phase Unwrapping Techniques based on Deep Learning
-               Frameworks" },                                            */
-  var HONOURS = [
-  ];
-
   /* ========================== EDIT TO HERE ========================== */
 
     /* ---- shared header, unless the page already embeds header.js ---- */
@@ -156,24 +135,18 @@
 
     var KIND = { grant:"Grant", fellowship:"Fellowship" };
 
-    function section(title, note){
-      return '<div class="aw-sec"><h2>' + title + '</h2>'
-           + (note ? '<p>' + note + '</p>' : '') + '</div>';
-    }
+    var nG = GRANTS.filter(function(g){ return g.k === "grant"; }).length;
+    var nF = GRANTS.length - nG;
 
     var h = [];
-    h.push('<h1 class="aw-h1">Awards</h1>');
-    h.push('<p class="aw-lede">' + INTRO + '</p>');
+    h.push('<h1 class="aw-h1">Funding</h1>');
+    h.push('<p class="aw-lede">' + INTRO + ' '
+         + nG + (nG === 1 ? ' research grant' : ' research grants') + ' and '
+         + nF + (nF === 1 ? ' fellowship' : ' fellowships')
+         + ', newest first.</p>');
 
-    /* --- grants and fellowships --- */
     if (GRANTS.length) {
-      var nG = GRANTS.filter(function(g){ return g.k === "grant"; }).length;
-      var nF = GRANTS.length - nG;
-      h.push(section('Grants and Fellowships',
-        nG + (nG === 1 ? ' research grant' : ' research grants') + ' and '
-        + nF + (nF === 1 ? ' fellowship' : ' fellowships') + ', newest first.'));
-
-      h.push(GRANTS.map(function(g){
+      h.push('<div class="aw-list">' + GRANTS.map(function(g){
         return '<div class="aw-row">'
           + '<div class="aw-when">' + g.when
           +   '<span class="aw-kind" style="color:var(--' + g.k + ')">'
@@ -184,23 +157,7 @@
           +   '<div class="aw-t">' + g.t + '</div>'
           +   (g.note ? '<div class="aw-note">' + g.note + '</div>' : '')
           + '</div></div>';
-      }).join(''));
-    }
-
-    /* --- awards and recognitions, only if there are any --- */
-    if (HONOURS.length) {
-      h.push(section('Awards and Recognitions'));
-      h.push(HONOURS.map(function(a){
-        return '<div class="aw-row">'
-          + '<div class="aw-when">' + a.when
-          +   '<span class="aw-kind" style="color:var(--honour)">Award</span></div>'
-          + '<div>'
-          +   '<div class="aw-what">' + a.what + '</div>'
-          +   '<div class="aw-who">' + a.who
-          +     (a.whom ? ' &middot; to ' + a.whom : '') + '</div>'
-          +   (a.note ? '<div class="aw-t">' + a.note + '</div>' : '')
-          + '</div></div>';
-      }).join(''));
+      }).join('') + '</div>');
     }
 
     root.innerHTML = h.join('');
