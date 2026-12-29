@@ -119,7 +119,7 @@ var PITCH = [
 
 var LAB = {
   /* the mark; set logo to '' to fall back to the name set as text */
-  logo:  'https://gorthi-iittp.github.io/website/samip-lockup.svg',
+  logo:  'https://gorthi-iittp.github.io/website/logo/samip-lockup.svg',
   name:  'SAMIP Laboratory',
   /* &#2360;&#2350;&#2368;&#2346; is the Devanagari for samip.
      Delete it from the line below if you would rather not have it. */
