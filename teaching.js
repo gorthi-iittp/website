@@ -204,6 +204,11 @@
   function build(root){
   /* ========================= EDIT FROM HERE ========================= */
 
+  /* The header (the SAMIP lockup) is drawn by header.js, so its markup
+     and the logo URLs live in ONE file and this page needs ONE embed.
+     Change the logo there, not here. Set to '' for no header.          */
+  var HEADER  = "https://gorthi-iittp.github.io/website/header.js?v=2";
+
   var SINCE   = 2016;
   var CURRENT = "Jan-June 2027";     /* semester marked as current      */
   var SORT    = "by count";          /* "by count" or "as listed"       */
@@ -305,6 +310,16 @@
   var DEMOS = {show:true, href:"/teaching-demos.html"};   /* set show:false to hide */
 
   /* ========================== EDIT TO HERE ========================== */
+
+    /* ---- shared header, unless the page already embeds header.js ---- */
+    if (HEADER && root.parentNode && !document.getElementById("sg-header")) {
+      var hmount = document.createElement("div");
+      hmount.id = "sg-header";
+      root.parentNode.insertBefore(hmount, root);
+      var hsc = document.createElement("script");
+      hsc.src = HEADER;
+      document.body.appendChild(hsc);
+    }
 
     /* ---- resolve old codes to current ones ---- */
     var CANON = {};
