@@ -15,9 +15,6 @@
    HEADER    the shared site header (the SAMIP lockup). It is drawn by
              header.js, so the logo lives in one file only - change it
              there, not here. Set to '' to leave the header off.
-   LAB       lab name, the line explaining it, and the "formerly"
-             note. Delete the `former` line once it has served its
-             purpose - a year or two is plenty.
    THEMES    the research areas, in the order they appear. Each has:
                k      a short key, also the colour slot (see CSS)
                title  the heading
@@ -69,14 +66,6 @@
            margin:0 0 13px;text-wrap:balance;}
   .rp-lede.sub{font-size:16.5px;}
 
-  /* ---------- lab card ---------- */
-  .rp-lab{border-left:3px solid var(--t1);background:var(--panel);
-          padding:16px 20px;margin:26px 0 8px;max-width:40em;border-radius:0 4px 4px 0;}
-  .rp-labname{font-size:18px;font-weight:600;letter-spacing:-.005em;margin-bottom:3px;}
-  .rp-labname span{font-weight:400;color:var(--ink3);font-size:15.5px;}
-  .rp-labtext{font-size:16px;color:var(--ink2);line-height:1.55;}
-  .rp-former{font-family:var(--sans);font-size:12.5px;color:var(--ink3);margin-top:7px;}
-
   /* ---------- themes ---------- */
   .rp-sec{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.01em;
           color:var(--ink);margin:48px 0 4px;line-height:1.3;}
@@ -110,8 +99,8 @@
 /* ========================= EDIT FROM HERE ========================= */
 
 var PITCH = [
-  'My research lies at the intersection of medical imaging, machine learning '
-+ 'and signal processing. A good deal of it works on the measured signal itself '
+  'The lab&rsquo;s research lies at the intersection of medical imaging, machine '
++ 'learning and signal processing. A good deal of it works on the measured signal itself '
 + 'rather than only on the reconstructed image &mdash; detecting haemorrhage from '
 + 'sinograms before reconstruction, recovering volumes from sparse low-dose '
 + 'projections, unwrapping phase from noisy interferometric data.',
@@ -124,15 +113,6 @@ var PITCH = [
    the logo URLs live in ONE file and this page needs ONE embed. Change
    the logo there, not here. Set HEADER to '' to leave the header off.  */
 var HEADER = 'https://gorthi-iittp.github.io/website/header.js?v=2';
-
-var LAB = {
-  name:  'SAMIP \u2014 Signal Analysis and Medical Image Processing Lab',
-  text:  'Signal Analysis and Medical Image Processing, Department of Electrical '
-       + 'Engineering, IIT Tirupati. The lab&rsquo;s work is about narrowing the '
-       + 'distance between a method that works in a paper and one that works in a clinic.',
-  /* Put a sentence here to show a note under the lab text; empty shows none. */
-  former:''
-};
 
 var THEMES = [
   { k:'t1', title:'Low-dose and cone-beam CT reconstruction',
@@ -245,11 +225,6 @@ var LINKS = [
     PITCH.forEach(function(p,i){
       h.push('<p class="rp-lede' + (i ? ' sub' : '') + '">' + p + '</p>');
     });
-
-    h.push('<div class="rp-lab">'
-         + '<div class="rp-labtext">' + LAB.text + '</div>'
-         + (LAB.former ? '<div class="rp-former">' + LAB.former + '</div>' : '')
-         + '</div>');
 
     h.push('<div class="rp-sec">' + SECTION_TITLE + '</div>');
 
