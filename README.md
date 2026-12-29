@@ -12,6 +12,22 @@ Weebly's code box.
 | File | Page | Loaded by |
 |------|------|-----------|
 | `teaching.js` | Teaching | `teaching.html` |
+| `research.js` | Research | `research.html` |
+| `header.js` | the banner at the top of **every** page | all pages |
+| `logo/` | &mdash; | the SAMIP marks, used by `research.js` and anywhere else |
+
+## The header
+
+`header.js` draws the name-and-mark banner. Put these two lines at the top of
+every page, in their own Embed Code element above everything else:
+
+```html
+<div id="sg-header"></div>
+<script src="https://gorthi-iittp.github.io/website/header.js?v=1"></script>
+```
+
+Edit `header.js` once and every page follows. The name is real text, not part
+of a picture, so it stays sharp at any size and search engines can read it.
 
 ## How a page is wired
 
@@ -22,6 +38,23 @@ and it never needs to change:
 <div id="tp"></div>
 <script src="https://gorthi-iittp.github.io/website/teaching.js?v=1"></script>
 ```
+
+and the Research page:
+
+```html
+<div id="rp"></div>
+<script src="https://gorthi-iittp.github.io/website/research.js?v=1"></script>
+```
+
+Each page uses its own container id — `tp` for teaching, `rp` for research.
+
+## The logo
+
+`logo/` holds the SAMIP marks as SVG, with all text converted to outlines, so
+they need no fonts installed. `logo/README.md` covers minimum size, clear
+space, the colour pairs and what not to do. They are served directly, e.g.
+<https://gorthi-iittp.github.io/website/logo/samip-lockup.svg>, so they can be
+used in slides and documents by URL as well as by download.
 
 ## Updating
 
