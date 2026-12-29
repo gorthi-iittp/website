@@ -68,6 +68,7 @@
   /* ---------- lab card ---------- */
   .rp-lab{border-left:3px solid var(--t1);background:var(--panel);
           padding:16px 20px;margin:26px 0 8px;max-width:40em;border-radius:0 4px 4px 0;}
+  .rp-logo{display:block;width:250px;height:auto;margin:0 0 13px;}
   .rp-labname{font-size:18px;font-weight:600;letter-spacing:-.005em;margin-bottom:3px;}
   .rp-labname span{font-weight:400;color:var(--ink3);font-size:15.5px;}
   .rp-labtext{font-size:16px;color:var(--ink2);line-height:1.55;}
@@ -117,10 +118,12 @@ var PITCH = [
 ];
 
 var LAB = {
+  /* the mark; set logo to '' to fall back to the name set as text */
+  logo:  'https://gorthi-iittp.github.io/website/samip-lockup.svg',
   name:  'SAMIP Laboratory',
   /* &#2360;&#2350;&#2368;&#2346; is the Devanagari for samip.
      Delete it from the line below if you would rather not have it. */
-  gloss: '&#2360;&#2350;&#2368;&#2346; &middot; <i>sam&#299;p</i>, Sanskrit for &ldquo;near&rdquo;',
+  gloss: '&#2360;&#2350;&#2368;&#2346;&#2381; &middot; <i>sam&#299;p</i>, from Sanskrit, &ldquo;near&rdquo;',
   text:  'Signal Analysis and Medical Image Processing, Department of Electrical '
        + 'Engineering, IIT Tirupati. The lab&rsquo;s work is about narrowing the '
        + 'distance between a method that works in a paper and one that works in a clinic.',
@@ -240,8 +243,11 @@ var LINKS = [
       h.push('<p class="rp-lede' + (i ? ' sub' : '') + '">' + p + '</p>');
     });
 
-    h.push('<div class="rp-lab"><div class="rp-labname">' + LAB.name
-         + ' <span>' + LAB.gloss + '</span></div>'
+    h.push('<div class="rp-lab">'
+         + (LAB.logo
+             ? '<img class="rp-logo" src="' + LAB.logo + '" alt="' + LAB.name + '">'
+               + '<div class="rp-labname"><span>' + LAB.gloss + '</span></div>'
+             : '<div class="rp-labname">' + LAB.name + ' <span>' + LAB.gloss + '</span></div>')
          + '<div class="rp-labtext">' + LAB.text + '</div>'
          + (LAB.former ? '<div class="rp-former">' + LAB.former + '</div>' : '')
          + '</div>');
