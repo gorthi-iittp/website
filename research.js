@@ -12,6 +12,9 @@
    follows within a minute or two. Every commit is a restore point.
 
    PITCH     the opening paragraphs. Plain sentences; one string each.
+   HEADER    the shared site header (the SAMIP lockup). It is drawn by
+             header.js, so the logo lives in one file only - change it
+             there, not here. Set to '' to leave the header off.
    LAB       lab name, the line explaining it, and the "formerly"
              note. Delete the `former` line once it has served its
              purpose - a year or two is plenty.
@@ -68,9 +71,6 @@
   /* ---------- lab card ---------- */
   .rp-lab{border-left:3px solid var(--t1);background:var(--panel);
           padding:16px 20px;margin:26px 0 8px;max-width:40em;border-radius:0 4px 4px 0;}
-  .rp-head{margin:0 0 34px;}
-  .rp-lockup-full{display:block;width:100%;max-width:780px;height:auto;}
-  .rp-lockup-mark{display:none;width:100%;max-width:290px;height:auto;}
   .rp-labname{font-size:18px;font-weight:600;letter-spacing:-.005em;margin-bottom:3px;}
   .rp-labname span{font-weight:400;color:var(--ink3);font-size:15.5px;}
   .rp-labtext{font-size:16px;color:var(--ink2);line-height:1.55;}
@@ -99,12 +99,6 @@
   .rp-more span{font-family:var(--sans);font-size:13px;color:var(--ink3);
                 display:block;font-weight:400;margin-top:1px;}
 
-  @media (max-width:700px){
-    /* the two-line expansion stops being legible once the lockup is this
-       narrow, so fall back to the mark alone */
-    .rp-lockup-full{display:none;}
-    .rp-lockup-mark{display:block;}
-  }
   @media (max-width:620px){
     .rp-h1{font-size:28px;}
     .rp-lede{font-size:16.5px;}
@@ -125,11 +119,12 @@ var PITCH = [
 + 'clinical workflow, and robust to the noise and scarcity of real acquisitions.'
 ];
 
+/* The header (the SAMIP lockup) is drawn by header.js, so its markup and
+   the logo URLs live in ONE file and this page needs ONE embed. Change
+   the logo there, not here. Set HEADER to '' to leave the header off.  */
+var HEADER = 'https://gorthi-iittp.github.io/website/header.js?v=2';
+
 var LAB = {
-  /* the lockup at the top of the page, and the mark used in its place
-     on narrow screens. Set lockup to '' to show no header mark.      */
-  lockup:'https://gorthi-iittp.github.io/website/logo/samip-full-lockup.svg',
-  logo:  'https://gorthi-iittp.github.io/website/logo/samip-lockup.svg',
   name:  'SAMIP \u2014 Signal Analysis and Medical Image Processing Lab',
   text:  'Signal Analysis and Medical Image Processing, Department of Electrical '
        + 'Engineering, IIT Tirupati. The lab&rsquo;s work is about narrowing the '
@@ -245,12 +240,6 @@ var LINKS = [
   function build(root){
     var h = [];
 
-    if (LAB.lockup) {
-      h.push('<div class="rp-head">'
-        + '<img class="rp-lockup-full" src="' + LAB.lockup + '" alt="' + LAB.name + '">'
-        + '<img class="rp-lockup-mark" src="' + LAB.logo + '" alt="' + LAB.name + '">'
-        + '</div>');
-    }
     h.push('<h1 class="rp-h1">Research</h1>');
     PITCH.forEach(function(p,i){
       h.push('<p class="rp-lede' + (i ? ' sub' : '') + '">' + p + '</p>');
@@ -305,6 +294,17 @@ var LINKS = [
       (MOUNT || document.body).appendChild(root);
     }
     root.className = 'rp';
+
+    /* Pull in the shared header, unless the page already embeds header.js */
+    if (HEADER && !document.getElementById('sg-header')) {
+      var mount = document.createElement('div');
+      mount.id = 'sg-header';
+      root.parentNode.insertBefore(mount, root);
+      var sc = document.createElement('script');
+      sc.src = HEADER;
+      document.body.appendChild(sc);
+    }
+
     build(root);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
