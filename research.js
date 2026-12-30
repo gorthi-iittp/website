@@ -99,7 +99,7 @@
 /* ========================= EDIT FROM HERE ========================= */
 
 var PITCH = [
-  'The lab&rsquo;s research lies at the intersection of medical imaging, machine '
+  'The group&rsquo;s research lies at the intersection of medical imaging, machine '
 + 'learning and signal processing. A good deal of it works on the measured signal itself '
 + 'rather than only on the reconstructed image &mdash; detecting haemorrhage from '
 + 'sinograms before reconstruction, recovering volumes from sparse low-dose '
