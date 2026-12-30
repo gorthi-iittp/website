@@ -19,6 +19,10 @@
    MARK                   the mark alone, used in its place on phones,
                           where it is followed by EXPANSION as real
                           text. Set either to '' to show nothing there.
+   GLOSS                  समीप् on its own, shown beside the mark on
+                          phones. It is cut from the full lockup, so the
+                          letterforms match exactly and do not depend on
+                          the phone carrying a Devanagari font. '' for none.
    EXPANSION              the words of the lockup, set as text under the
                           mark on phones. Inside the lockup they are
                           drawn in the picture and shrink with it; as
@@ -46,7 +50,8 @@ var LINE2 = '';
 
 var MARK_FULL = 'https://gorthi-iittp.github.io/website/logo/samip-full-lockup.svg';
 var MARK      = 'https://gorthi-iittp.github.io/website/logo/samip-lockup.svg';
-var EXPANSION = 'Signal Analysis and Medical Image Processing Lab';
+var GLOSS     = 'https://gorthi-iittp.github.io/website/logo/samip-gloss.svg';
+var EXPANSION = 'Signal Analysis and Medical Image Processing Group';
 var HOME  = '/';          /* '' for no link */
 var RULE  = true;
 
@@ -73,6 +78,11 @@ var LINE  = '#E4E2DD';    /* the hairline        */
   #sg-header.sg-solo .sg-mark-full{height:clamp(58px,9.5vw,104px);}
   #sg-header.sg-solo .sg-mark-small{height:46px;}
   .sg-small{display:none;}
+  /* mark, rule and gloss on one line, as they sit in the full lockup */
+  .sg-smrow{display:flex; align-items:center; gap:11px;}
+  .sg-rule{width:2px; height:34px; border-radius:1px; background:var(--ink);
+           flex:none; opacity:.85;}
+  .sg-gloss{height:18px; width:auto; display:block; flex:none;}
   .sg-exp{font-size:13px; font-weight:500; color:var(--sub); line-height:1.35;
           letter-spacing:.005em; margin-top:7px; max-width:30ch;}
   #sg-header a.sg-wrap{display:contents;text-decoration:none;color:inherit;}
@@ -97,6 +107,8 @@ var LINE  = '#E4E2DD';    /* the hairline        */
   }
   @media (max-width:360px){
     #sg-header.sg-solo .sg-mark-small{height:40px;}
+    .sg-gloss{height:16px;} .sg-rule{height:29px;}
+    .sg-smrow{gap:9px;}
     .sg-exp{font-size:12.5px;}
   }
 `;
@@ -135,10 +147,15 @@ var LINE  = '#E4E2DD';    /* the hairline        */
                     + '</div>'
                   : '')
               + (MARK_FULL ? '<img class="sg-mark-full" src="' + esc(MARK_FULL)
-                   + '" alt="SAMIP \u2014 Signal Analysis and Medical Image Processing Lab">' : '')
+                   + '" alt="SAMIP \u2014 Signal Analysis and Medical Image Processing Group">' : '')
               + (MARK ? '<div class="sg-small">'
-                   + '<img class="sg-mark-small" src="' + esc(MARK)
-                   + '" alt="SAMIP Laboratory">'
+                   + '<div class="sg-smrow">'
+                   +   '<img class="sg-mark-small" src="' + esc(MARK)
+                   +     '" alt="SAMIP Group">'
+                   +   (GLOSS ? '<span class="sg-rule"></span>'
+                             + '<img class="sg-gloss" src="' + esc(GLOSS)
+                             + '" alt="" aria-hidden="true">' : '')
+                   + '</div>'
                    + (EXPANSION ? '<div class="sg-exp">' + esc(EXPANSION) + '</div>' : '')
                    + '</div>' : '');
 
