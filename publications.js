@@ -142,9 +142,7 @@
   var BIB     = "https://gorthi-iittp.github.io/website/publications.bib?v=1";
   var PDFBASE = "https://gorthi-iittp.github.io/website/";
 
-  var INTRO = "Papers from the group, newest first. Every entry can be "
-            + "copied as BibTeX, and the whole bibliography downloaded as "
-            + "one file.";
+  var INTRO = "Papers from the group, newest first.";
 
   var SCHOLAR = "http://scholar.google.com/citations?user=tun1yrcAAAAJ&hl=en";
 
