@@ -1,0 +1,817 @@
+% =====================================================================
+%  PUBLICATIONS  -  gorthi-iittp.github.io/website/publications.bib
+%
+%  This file is the single source of truth for the Publications page
+%  AND for the publication counts on the CV page. Both read it, so a
+%  paper added here appears in both places and the two can never
+%  disagree.
+%
+%  ---------------------  HOW TO ADD A PAPER  -------------------------
+%
+%  1. Get the BibTeX from IEEE Xplore, the publisher's page, or Google
+%     Scholar (the quote icon under a result, then "BibTeX").
+%  2. Paste it at the top of the matching section below.
+%  3. Give it the next code in sequence - J19, C28, and so on.
+%  4. Commit. The pages follow within a minute or two.
+%
+%  Nothing has to be formatted by hand: the page renders the citation
+%  style from these fields, so every entry comes out identical.
+%
+%  ---------------------  FIELDS USED HERE  ---------------------------
+%
+%  Standard BibTeX fields, plus three of our own:
+%
+%    code   the entry's number on the page (J18, C27, B1 ...). Keep
+%           these unique; they are what readers cite in email.
+%    pdf    a link to the full text. Files in this repo are written
+%           pdf/<name>.pdf and resolve against the site; anything else
+%           is a full URL to IEEE, arXiv, Infoscience and so on.
+%    note   anything that needs saying about the entry itself.
+%
+%  ---------------------  THINGS TO FIX  ------------------------------
+%
+%  Marked TODO below:
+%    - J11 points at a JOSA-A page for issue 10 while the entry says
+%      issue 9. One of the two is wrong.
+%    - Several older entries have no month. Harmless, but BibTeX
+%      exports are tidier with one.
+%
+%  A note on author names: some entries carry full given names (taken
+%  from the publisher's own BibTeX) and others only initials. That is
+%  deliberate - more information is better in the source file, and the
+%  page abbreviates every name to initials when it renders, so the
+%  citations come out consistent either way.
+%
+%  Accented characters are stored as plain UTF-8 (Schönlieb, Španěl,
+%  Sébastien). The page reads them directly. Classic bibtex may want
+%  them escaped; biber and biblatex do not.
+% =====================================================================
+
+
+% =====================  JOURNAL PAPERS  ==============================
+
+@article{polamuri2026cranial,
+  code    = {J18},
+  author  = {Polamuri, S. K. and Pathak, S. and Gorthi, S. and Degala, V. K.},
+  title   = {Rapid design and additive manufacturing of precise cranial
+             implants using deep learning and selective laser melting},
+  journal = {Progress in Additive Manufacturing},
+  pages   = {1--18},
+  month   = jun,
+  year    = {2026},
+  doi     = {10.1007/s40964-026-01767-9},
+  url     = {https://doi.org/10.1007/s40964-026-01767-9},
+  pdf     = {pdf/cranial_implants_design_gorthi.pdf}
+}
+
+@article{biguri2025cbct,
+  code    = {J17},
+  author  = {Biguri, Ander and Mukherjee, Subhadip and Zhao, Xuzhi
+             and Liu, Xi and Wang, Xinyi and Yang, Rui and Du, Yi
+             and Peng, Yahui and Brudfors, Mikael and Graham, Mark
+             and Ryu, Hyungon and Kutter, Oliver and Hauptmann, Andreas
+             and Al-Rubaye, Mustafa and Nieminen, Miika T.
+             and Brix, Mikael A. K. and Yunker, Austin
+             and Kettimuthu, Rajkumar and Roeske, John C.
+             and Alavala, Sasidhar and Gorthi, Subrahmanyam
+             and Schönlieb, Carola-Bibiane},
+  title   = {Advancing the Frontiers of Deep Learning for Low-Dose 3D
+             Cone-Beam CT Reconstruction},
+  journal = {IEEE Open Journal of Signal Processing},
+  volume  = {6},
+  pages   = {942--949},
+  year    = {2025},
+  doi     = {10.1109/OJSP.2025.3593189},
+  url     = {https://ieeexplore.ieee.org/abstract/document/11097904},
+  pdf     = {https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11097904}
+}
+
+@article{wathore2025bilateral,
+  code    = {J16},
+  author  = {Wathore, S. and Gorthi, S.},
+  title   = {Bilateral symmetry-based augmentation method for improved
+             tooth segmentation in panoramic X-rays},
+  journal = {Pattern Recognition Letters},
+  volume  = {188},
+  number  = {3},
+  pages   = {1--7},
+  month   = feb,
+  year    = {2025},
+  doi     = {10.1016/j.patrec.2024.11.023},
+  url     = {https://doi.org/10.1016/j.patrec.2024.11.023},
+  pdf     = {pdf/sanket_paper_prl_aam.pdf}
+}
+
+@article{sindhura2025clinical,
+  code    = {J15},
+  author  = {Sindhura, C. and Gorthi, S.},
+  title   = {Clinical knowledge aware synthesized CT image-based framework
+             for improved detection and segmentation of hemorrhages},
+  journal = {Pattern Recognition Letters},
+  volume  = {188},
+  number  = {3},
+  pages   = {46--52},
+  month   = feb,
+  year    = {2025},
+  doi     = {10.1016/j.patrec.2024.11.028},
+  url     = {https://doi.org/10.1016/j.patrec.2024.11.028}
+}
+
+@article{sindhura2024sinogram,
+  code    = {J14},
+  author  = {Sindhura, C. and Al Fahim, M. and Yalavarthy, P. K. and Gorthi, S.},
+  title   = {Fully automated sinogram-based deep learning model for
+             detection and classification of intracranial hemorrhage},
+  journal = {Medical Physics},
+  volume  = {51},
+  number  = {3},
+  pages   = {1944--1956},
+  month   = mar,
+  year    = {2024},
+  doi     = {10.1002/mp.16714},
+  url     = {https://doi.org/10.1002/mp.16714},
+  pdf     = {pdf/sindhura_medphysics_submitted_manuscript.pdf}
+}
+
+@article{li2023autoimplant,
+  code    = {J13},
+  author  = {Li, Jianning and Ellis, David G. and Kodym, Oldřich
+             and Rauschenbach, Laurèl and Rieß, Christoph and Sure, Ulrich
+             and Wrede, Karsten H. and Alvarez, Carlos M.
+             and Wodzinski, Marek and Daniol, Mateusz and Hemmerling, Daria
+             and Mahdi, Hamza and Clement, Allison and Kim, Evan
+             and Fishman, Zachary and Whyne, Cari M.
+             and Mainprize, James G. and Hardisty, Michael R.
+             and Pathak, Shashwat and Sindhura, Chitimireddy
+             and Gorthi, Rama Krishna Sai S. and Kiran, Degala Venkata
+             and Gorthi, Subrahmanyam and Yang, Bokai and Fang, Ke
+             and Li, Xingyu and Kroviakov, Artem and Yu, Lei and Jin, Yuan
+             and Pepe, Antonio and Gsaxner, Christina and Herout, Adam
+             and Alves, Victor and Španěl, Michal and Aizenberg, Michele R.
+             and Kleesiek, Jens and Egger, Jan},
+  title   = {Towards clinical applicability and computational efficiency
+             in automatic cranial implant design: An overview of the
+             AutoImplant 2021 cranial implant design challenge},
+  journal = {Medical Image Analysis},
+  volume  = {88},
+  pages   = {102865},
+  month   = aug,
+  year    = {2023},
+  issn    = {1361-8415},
+  doi     = {10.1016/j.media.2023.102865},
+  url     = {https://www.sciencedirect.com/science/article/pii/S1361841523001251}
+}
+
+@article{madhvacharyula2022welding,
+  code    = {J12},
+  author  = {Madhvacharyula, A. S. and Pavan, A. V. S. and Gorthi, S.
+             and Chitral, S. and Venkaiah, N. and Degala, V. K.},
+  title   = {In situ detection of welding defects: a review},
+  journal = {Welding in the World},
+  pages   = {611--628},
+  month   = apr,
+  year    = {2022},
+  doi     = {10.1007/s40194-021-01229-6},
+  url     = {https://doi.org/10.1007/s40194-021-01229-6},
+  pdf     = {pdf/review_in_situ_defect_detection_submitted_manuscript.pdf}
+}
+
+@article{mandapalli2021circular,
+  code    = {J11},
+  author  = {Mandapalli, J. K. and Ravi, V. and Gorthi, S. S.
+             and Gorthi, S. and Gorthi, R. K. S.},
+  title   = {Single-shot circular fringe projection for profiling of
+             objects having surface discontinuities},
+  journal = {Journal of the Optical Society of America A},
+  volume  = {38},
+  number  = {9},
+  pages   = {1--13},
+  year    = {2021},
+  url     = {https://opg.optica.org/josaa/abstract.cfm?uri=josaa-38-10-1471},
+  pdf     = {pdf/accepted_manuscript_josaa.pdf},
+  note    = {TODO: entry says issue 9, the linked record says issue 10}
+}
+
+@article{machineni2020fringe,
+  code    = {J10},
+  author  = {Machineni, R. C. and Spoorthi, G. E. and Vengala, K. S.
+             and Gorthi, S. and Gorthi, R. K. S.},
+  title   = {End-to-End Deep Learning-based Fringe Projection Framework
+             for 3D Profiling of Objects},
+  journal = {Computer Vision and Image Understanding},
+  volume  = {199},
+  pages   = {1--10},
+  month   = oct,
+  year    = {2020},
+  doi     = {10.1016/j.cviu.2020.103023},
+  url     = {https://doi.org/10.1016/j.cviu.2020.103023},
+  pdf     = {pdf/cviu_rakesh_submitted_version.pdf}
+}
+
+@article{spoorthi2020phasenet2,
+  code    = {J9},
+  author  = {Spoorthi, G. E. and Gorthi, R. K. S. and Gorthi, S.},
+  title   = {PhaseNet 2.0: Phase Unwrapping of Noisy Data Based on
+             Deep Learning Approach},
+  journal = {IEEE Transactions on Image Processing},
+  volume  = {29},
+  pages   = {4862--4872},
+  year    = {2020},
+  url     = {https://ieeexplore.ieee.org/abstract/document/9025778},
+  pdf     = {https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9025778}
+}
+
+@article{spoorthi2019phasenet,
+  code    = {J8},
+  author  = {Spoorthi, G. E. and Gorthi, S. and Gorthi, R. K. S.},
+  title   = {PhaseNet: A Deep Convolutional Neural Network for
+             Two-Dimensional Phase Unwrapping},
+  journal = {IEEE Signal Processing Letters},
+  volume  = {26},
+  number  = {1},
+  pages   = {54--58},
+  year    = {2019},
+  url     = {https://ieeexplore.ieee.org/document/8519608},
+  pdf     = {pdf/gorthi_spl_2019.pdf}
+}
+
+@article{gorthi2015staple,
+  code    = {J7},
+  author  = {Gorthi, S. and Akhondi-Asl, A. and Warfield, S. K.},
+  title   = {Optimal MAP Parameters Estimation in STAPLE using Local
+             Intensity Similarity Information},
+  journal = {IEEE Journal of Biomedical and Health Informatics},
+  volume  = {19},
+  number  = {5},
+  pages   = {1589--1597},
+  year    = {2015},
+  url     = {http://ieeexplore.ieee.org/xpl/articleDetails.jsp?arnumber=7098314},
+  pdf     = {pdf/gorthi_jbhi_2015_fusion.pdf}
+}
+
+@article{gorthi2013weighted,
+  code    = {J6},
+  author  = {Gorthi, S. and Bach Cuadra, M. and Tercier, P.-A.
+             and Allal, A. S. and Thiran, J.-Ph.},
+  title   = {Weighted Shape-Based Averaging With Neighborhood Prior Model
+             for Multiple Atlas Fusion-Based Medical Image Segmentation},
+  journal = {IEEE Signal Processing Letters},
+  volume  = {20},
+  number  = {11},
+  pages   = {1036--1039},
+  year    = {2013},
+  url     = {http://infoscience.epfl.ch/record/188358},
+  pdf     = {http://infoscience.epfl.ch/record/188358/files/06583992.pdf?version=1}
+}
+
+@article{esteban2014mbis,
+  code    = {J5},
+  author  = {Esteban, Oscar and Wollny, Gert and Gorthi, Subrahmanyam
+             and Ledesma-Carbayo, María-J. and Thiran, Jean-Philippe
+             and Santos, Andrés and Bach-Cuadra, Meritxell},
+  title   = {MBIS: Multivariate Bayesian Image Segmentation tool},
+  journal = {Computer Methods and Programs in Biomedicine},
+  volume  = {115},
+  number  = {2},
+  pages   = {76--94},
+  year    = {2014},
+  issn    = {0169-2607},
+  doi     = {10.1016/j.cmpb.2014.03.003},
+  url     = {http://infoscience.epfl.ch/record/199583},
+  pdf     = {http://oa.upm.es/23383/1/20140324-Draft_CMPB_v.3.0.pdf}
+}
+
+@article{gorthi2011active,
+  code    = {J4},
+  author  = {Gorthi, S. and Duay, V. and Bresson, X. and Bach Cuadra, M.
+             and Castro, S. and Pollo, C. and Allal, A. S. and Thiran, J.-Ph.},
+  title   = {Active Deformation Fields: Dense Deformation Field Estimation
+             for Atlas-based Segmentation using the Active Contour Framework},
+  journal = {Medical Image Analysis},
+  volume  = {15},
+  number  = {6},
+  pages   = {787--800},
+  year    = {2011},
+  url     = {http://infoscience.epfl.ch/record/140487},
+  pdf     = {http://infoscience.epfl.ch/record/140487/files/Active_Deformation_Fields_1.pdf?version=1}
+}
+
+@article{gorthi2009dicomrt,
+  code    = {J3},
+  author  = {Gorthi, S. and Bach Cuadra, M. and Thiran, J.-Ph.},
+  title   = {Exporting Contours to DICOM-RT Structure Set},
+  journal = {Insight Journal},
+  number  = {1},
+  year    = {2009},
+  url     = {http://infoscience.epfl.ch/record/133543},
+  pdf     = {http://infoscience.epfl.ch/record/133543/files/RTSTRUCT_Exporter.pdf?version=3}
+}
+
+@article{gorthi2009lymphnode,
+  code    = {J2},
+  author  = {Gorthi, S. and Duay, V. and Houhou, N. and Bach Cuadra, M.
+             and Schick, U. and Becker, M. and Allal, A. S. and Thiran, J.-Ph.},
+  title   = {Segmentation of head and neck lymph node regions for
+             radiotherapy planning, using active contour based atlas
+             registration},
+  journal = {IEEE Journal of Selected Topics in Signal Processing},
+  volume  = {3},
+  number  = {1},
+  pages   = {135--147},
+  year    = {2009},
+  url     = {http://infoscience.epfl.ch/record/125041},
+  pdf     = {http://infoscience.epfl.ch/record/125041/files/4786549_1.pdf?version=4}
+}
+
+@article{gorthi2006cantilever,
+  code    = {J1},
+  author  = {Gorthi, S. and Mohanty, A. and Chatterjee, A.},
+  title   = {Cantilever beam electrostatic MEMS actuators beyond pull-in},
+  journal = {Journal of Micromechanics and Microengineering},
+  volume  = {16},
+  number  = {9},
+  pages   = {1800--1810},
+  year    = {2006},
+  url     = {http://infoscience.epfl.ch/record/125051},
+  pdf     = {http://infoscience.epfl.ch/record/125051/files/jmm6_9_007.pdf?version=1}
+}
+
+
+% ====================  CONFERENCE PAPERS  ============================
+
+@inproceedings{alavala2024certainty,
+  code      = {C27},
+  author    = {Alavala, S. and Gorthi, S.},
+  title     = {Certainty in Uncertainty! An Improved GI Bleeding Detection
+               Pipeline with Uncertainty Estimation},
+  booktitle = {15th Indian Conference on Computer Vision, Graphics and
+               Image Processing (ICVGIP)},
+  address   = {Bangalore, India},
+  pages     = {1--8},
+  month     = dec,
+  year      = {2024},
+  doi       = {10.1145/3702250.3702271},
+  url       = {https://dl.acm.org/doi/10.1145/3702250.3702271},
+  pdf       = {https://dl.acm.org/doi/pdf/10.1145/3702250.3702271},
+  note      = {Article No. 21}
+}
+
+@inproceedings{sindhura2024sinoct,
+  code      = {C26},
+  author    = {Sindhura, C. and Yalavarthy, P. K. and Gorthi, S.},
+  title     = {Sino-CT-Fusion-Net: A Lightweight Deep Learning Framework
+               for Detection and Classification of Intracranial Hemorrhages},
+  booktitle = {IEEE International Conference on Image Processing (ICIP)},
+  address   = {Abu Dhabi, UAE},
+  pages     = {3179--3185},
+  month     = oct,
+  year      = {2024},
+  url       = {https://ieeexplore.ieee.org/document/10648215},
+  pdf       = {pdf/icip_2024_sindhura_submitted_version.pdf}
+}
+
+@inproceedings{vengala2024simultaneous,
+  code      = {C25},
+  author    = {Vengala, S. and Gorthi, R. K. S. and Gorthi, S.},
+  title     = {Simultaneous Phase Denoising and Unwrapping of MR Images
+               using A New Deep Learning Method},
+  booktitle = {IEEE International Symposium on Biomedical Imaging (ISBI)},
+  address   = {Athens, Greece},
+  pages     = {1--5},
+  month     = may,
+  year      = {2024},
+  url       = {https://ieeexplore.ieee.org/document/10635882},
+  pdf       = {pdf/isbi_2024_sumanth_submitted_version_compressed.pdf}
+}
+
+@inproceedings{alavala2024cbct,
+  code      = {C24},
+  author    = {Alavala, S. and Gorthi, S.},
+  title     = {3D CBCT challenge 2024: Improved Cone Beam CT reconstruction
+               using SwinIR-based Sinogram and Image Enhancement},
+  booktitle = {IEEE International Conference on Acoustics, Speech and
+               Signal Processing (ICASSP)},
+  address   = {Seoul, Korea},
+  pages     = {101--102},
+  month     = apr,
+  year      = {2024},
+  url       = {https://ieeexplore.ieee.org/abstract/document/10626033},
+  pdf       = {https://arxiv.org/pdf/2406.08048}
+}
+
+@inproceedings{ravi2023speckle,
+  code      = {C23},
+  author    = {Ravi, V. and Vengala, K. S. and Gorthi, R. K. S. and Gorthi, S.},
+  title     = {Lightweight Learning Model for Speckle Denoising in
+               Digital Holography},
+  booktitle = {8th International Conference on Computer Vision and Image
+               Processing (CVIP)},
+  address   = {Jammu, India},
+  pages     = {249--260},
+  month     = nov,
+  year      = {2023},
+  doi       = {10.1007/978-3-031-58535-7_21},
+  url       = {https://link.springer.com/chapter/10.1007/978-3-031-58535-7_21},
+  pdf       = {pdf/lightweight_learning_model_for_speckle_denoising_in_digital_holography.pdf}
+}
+
+@inproceedings{sindhura2022pspnet,
+  code      = {C22},
+  author    = {Sindhura, C. and Vengama, H. V. R. and Gorthi, S.},
+  title     = {Efficient-PSP-Net: A Lightweight Model for the Segmentation
+               of Liver and Tumor in CT Scans},
+  booktitle = {13th Indian Conference on Computer Vision, Graphics and
+               Image Processing (ICVGIP)},
+  address   = {Gandhinagar, India},
+  pages     = {1--6},
+  month     = dec,
+  year      = {2022},
+  doi       = {10.1145/3571600.3571642},
+  url       = {https://dl.acm.org/doi/10.1145/3571600.3571642},
+  pdf       = {pdf/icvgip22-42.pdf}
+}
+
+@inproceedings{lankireddy2022lightweight,
+  code      = {C21},
+  author    = {Lankireddy, P. and Sindhura, C. and Gorthi, S.},
+  title     = {A New Lightweight Architecture and a Class Imbalance Aware
+               Loss Function for Multi-label Classification of
+               Intracranial Hemorrhages},
+  booktitle = {13th MICCAI Workshop on Machine Learning in Medical
+               Imaging (MLMI)},
+  address   = {Singapore},
+  pages     = {397--405},
+  month     = sep,
+  year      = {2022},
+  doi       = {10.1007/978-3-031-21014-3_41},
+  url       = {https://dl.acm.org/doi/10.1007/978-3-031-21014-3_41},
+  pdf       = {pdf/mlmi-2022.pdf}
+}
+
+@inproceedings{pathak2021cranial,
+  code      = {C20},
+  author    = {Pathak, S. and Sindhura, C. and Gorthi, R. K. S.
+               and Degala, V. K. and Gorthi, S.},
+  title     = {Cranial Implant Design Using V-Net Based Region of
+               Interest Reconstruction},
+  booktitle = {Second MICCAI Challenge on Cranial Implant Design
+               (AutoImplant 2021), Lecture Notes in Computer Science},
+  volume    = {13123},
+  pages     = {116--128},
+  year      = {2021},
+  doi       = {10.1007/978-3-030-92652-6_10},
+  url       = {https://link.springer.com/chapter/10.1007/978-3-030-92652-6_10},
+  pdf       = {pdf/auto_implant_2021_shashwat.pdf},
+  note      = {Challenge: https://autoimplant2021.grand-challenge.org/}
+}
+
+@inproceedings{nareddula2021fusionnet,
+  code      = {C19},
+  author    = {Nareddula, S. K. R. and Gorthi, S. and Gorthi, R. K. S.},
+  title     = {Fusion-Net: Time-Frequency Information Fusion Y-Network
+               for Speech Enhancement},
+  booktitle = {Proceedings of Interspeech},
+  pages     = {3360--3364},
+  month     = aug,
+  year      = {2021},
+  url       = {https://www.isca-speech.org/archive/interspeech_2021/nareddula21_interspeech.html},
+  pdf       = {https://www.isca-archive.org/interspeech_2021/nareddula21_interspeech.pdf}
+}
+
+@inproceedings{sahu2020epileptic,
+  code      = {C18},
+  author    = {Sahu, S. R. and Gorthi, R. K. S. and Gorthi, S.},
+  title     = {Epileptic Seizure Detection and Anticipation using Deep
+               Learning with Ordered Encoding of Spectrogram Features},
+  booktitle = {28th European Signal Processing Conference (EUSIPCO)},
+  address   = {Amsterdam, Netherlands},
+  pages     = {1065--1069},
+  year      = {2020},
+  url       = {https://ieeexplore.ieee.org/document/9287559},
+  pdf       = {https://www.eurasip.org/Proceedings/Eusipco/Eusipco2020/pdfs/0001065.pdf}
+}
+
+@inproceedings{mandapalli2019circular,
+  code      = {C17},
+  author    = {Mandapalli, J. K. and Gorthi, S. S. and Gorthi, R. K. S.
+               and Gorthi, S.},
+  title     = {Circular fringe projection method for 3D profiling of
+               high dynamic range objects},
+  booktitle = {Proceedings of the 14th International Joint Conference on
+               Computer Vision, Imaging and Computer Graphics Theory and
+               Applications (VISAPP)},
+  address   = {Prague, Czech Republic},
+  volume    = {5},
+  pages     = {849--856},
+  year      = {2019},
+  pdf       = {pdf/visaap.pdf}
+}
+
+@inproceedings{spoorthi2018phase,
+  code      = {C16},
+  author    = {Spoorthi, G. E. and Gorthi, S. and Gorthi, R. K. S.},
+  title     = {A Deep Learning-based Model for Phase Unwrapping},
+  booktitle = {11th Indian Conference on Computer Vision, Graphics and
+               Image Processing (ICVGIP)},
+  address   = {Hyderabad, India},
+  pages     = {1--8},
+  year      = {2018},
+  doi       = {10.1145/3293353.3293372},
+  url       = {https://dl.acm.org/doi/10.1145/3293353.3293372},
+  pdf       = {pdf/icvgip_2018.pdf}
+}
+
+@inproceedings{gorthi2016midsagittal,
+  code      = {C15},
+  author    = {Gorthi, S.},
+  title     = {Evaluation of the Effect of Doubling Atlases using
+               Midsagittal Plane on Multi-Atlas based Segmentation of
+               Brain Structures},
+  booktitle = {38th Annual International Conference of the IEEE
+               Engineering in Medicine and Biology Society (EMBC)},
+  address   = {Orlando, FL, USA},
+  year      = {2016},
+  pdf       = {pdf/gorthi_embc_2016.pdf}
+}
+
+@inproceedings{gorthi2016pairwise,
+  code      = {C14},
+  author    = {Gorthi, S. and Viswanathan, S.},
+  title     = {Evaluation of Pairwise and Groupwise Templates-based
+               Approaches for Automated Segmentation of Structures in
+               Brain MR Images},
+  booktitle = {International Society for Magnetic Resonance in Medicine
+               (ISMRM)},
+  address   = {Singapore},
+  year      = {2016},
+  pdf       = {pdf/ismrm_abstract.pdf}
+}
+
+@inproceedings{tourbier2015fetal,
+  code      = {C13},
+  author    = {Tourbier, Sébastien and Hagmann, Patric and Cagneaux, Maud
+               and Guibaud, Laurent and Gorthi, Subrahmanyam
+               and Schaer, Marie and Thiran, Jean-Philippe and Meuli, Reto
+               and Bach Cuadra, Meritxell},
+  title     = {Automatic brain extraction in fetal MRI using
+               multi-atlas-based segmentation},
+  booktitle = {Medical Imaging 2015: Image Processing},
+  editor    = {Ourselin, Sébastien and Styner, Martin A.},
+  publisher = {SPIE},
+  address   = {Orlando, FL, USA},
+  volume    = {9413},
+  pages     = {94130Y},
+  year      = {2015},
+  doi       = {10.1117/12.2081777},
+  url       = {https://doi.org/10.1117/12.2081777},
+  pdf       = {http://www.researchgate.net/profile/Sebastien_Tourbier/publication/273142233_SPIE15_Oral_Presentation/links/54f9f1c10cf21ee4fdedfdcf.pdf}
+}
+
+@inproceedings{gorthi2014staple,
+  code      = {C12},
+  author    = {Gorthi, S. and Akhondi-Asl, A. and Thiran, J.-Ph.
+               and Warfield, S. K.},
+  title     = {Optimal MAP Parameters Estimation in STAPLE --- Learning
+               from Performance Parameters versus Image Similarity
+               Information},
+  booktitle = {MICCAI Workshop on Machine Learning in Medical Imaging},
+  address   = {Boston, MA, USA},
+  year      = {2014},
+  pdf       = {http://crl.med.harvard.edu/publications/Year/2014%20Papers/Gorthi%20MICCAI%202014%20Optimal%20MAP%20Parameters%20Estimation%20in%20STAPLE.pdf}
+}
+
+@inproceedings{gorthi2013multiatlas,
+  code      = {C11},
+  author    = {Gorthi, S. and Bach Cuadra, M. and Villafruela Vicario, J.
+               and Tercier, P.-A. and Thiran, J.-Ph. and Allal, A. S.},
+  title     = {Multi-atlas fusion methods for segmentation of head and
+               neck lymph nodes for radiotherapy planning},
+  booktitle = {2nd ESTRO Forum},
+  address   = {Geneva, Switzerland},
+  year      = {2013},
+  url       = {http://infoscience.epfl.ch/record/183871}
+}
+
+@inproceedings{gorthi2012evaluation,
+  code      = {C10},
+  author    = {Gorthi, S. and Bach Cuadra, M. and Schick, U.
+               and Tercier, P.-A. and Allal, A. S. and Thiran, J.-Ph.},
+  title     = {Evaluation of Atlas Fusion Strategies for Segmentation of
+               Head and Neck Lymph Nodes for Radiotherapy Planning},
+  booktitle = {IEEE International Symposium on Biomedical Imaging (ISBI)},
+  address   = {Barcelona, Spain},
+  year      = {2012},
+  url       = {http://infoscience.epfl.ch/record/174026},
+  pdf       = {http://infoscience.epfl.ch/record/174026/files/Gorthi-ISBI-2012.pdf?version=1}
+}
+
+@inproceedings{esteban2012brain,
+  code      = {C9},
+  author    = {Esteban, O. and Gorthi, S. and Wollny, G. and Daducci, A.
+               and Ledesma-Carbayo, M. J. and Santos, A. and Thiran, J.-P.
+               and Bach-Cuadra, M.},
+  title     = {Brain tissue segmentation on diffusion weighted magnetic
+               resonance data},
+  booktitle = {IEEE International Symposium on Biomedical Imaging (ISBI)},
+  address   = {Barcelona, Spain},
+  year      = {2012},
+  url       = {http://infoscience.epfl.ch/record/175010}
+}
+
+@inproceedings{kober2012atlasfree,
+  code      = {C8},
+  author    = {Kober, Tobias and Roche, Alexis and Esteban, Oscar
+               and Gorthi, Subrahmanyam and Ribes, Delphine
+               and Bach-Cuadra, Meritxell and Meuli, Reto and Krueger, Gunnar},
+  title     = {Atlas-free Brain Tissue Segmentation Using a Single
+               T1-weighted MRI Acquisition},
+  booktitle = {Proceedings of the International Society for Magnetic
+               Resonance in Medicine (ISMRM)},
+  address   = {Melbourne, Australia},
+  pages     = {0753},
+  year      = {2012},
+  url       = {https://cds.ismrm.org/protected/12MProceedings/PDFfiles/0753.pdf},
+  pdf       = {http://infoscience.epfl.ch/record/180940/files/atlas-free_segmentation_kober.pdf?version=1}
+}
+
+@inproceedings{gorthi2011fusion,
+  code      = {C7},
+  author    = {Gorthi, S. and Bach Cuadra, M. and Schick, U.
+               and Tercier, P.-A. and Allal, A. S. and Thiran, J.-Ph.},
+  title     = {Fusion of Multi-Atlas Segmentations with Spatial
+               Distribution Modeling},
+  booktitle = {MICCAI Workshop on Multi-Atlas Labeling and Statistical
+               Fusion},
+  address   = {Toronto, Canada},
+  year      = {2011},
+  url       = {http://infoscience.epfl.ch/record/167476},
+  pdf       = {http://infoscience.epfl.ch/record/167476/files/MICCAI_2011_Workshop_Gorthi.pdf?version=2}
+}
+
+@inproceedings{gorthi2011comparison,
+  code      = {C6},
+  author    = {Gorthi, S. and Thiran, J.-Ph. and Bach Cuadra, M.},
+  title     = {Comparison of Energy Minimization Methods for 3-D Brain
+               Tissue Classification},
+  booktitle = {IEEE International Conference on Image Processing (ICIP)},
+  address   = {Brussels, Belgium},
+  year      = {2011},
+  url       = {http://infoscience.epfl.ch/record/165179},
+  pdf       = {http://infoscience.epfl.ch/record/165179/files/ICIP2011-Brain-Segmentation-Gorthi.pdf?version=1}
+}
+
+@inproceedings{gorthi2010multiatlas,
+  code      = {C5},
+  author    = {Gorthi, S. and Bach Cuadra, M. and Schick, U.
+               and Tercier, P.-A. and Allal, A. S. and Thiran, J.-Ph.},
+  title     = {Multi-Atlas based Segmentation of Head and Neck CT Images
+               using Active Contour Framework},
+  booktitle = {MICCAI Workshop on 3D Segmentation Challenge for Clinical
+               Applications},
+  address   = {Beijing, China},
+  year      = {2010},
+  url       = {http://infoscience.epfl.ch/record/150449},
+  pdf       = {http://infoscience.epfl.ch/record/150449/files/Gorthi_MICCAI_2010_Workshop.pdf?version=7}
+}
+
+@inproceedings{gorthi2009active,
+  code      = {C4},
+  author    = {Gorthi, S. and Duay, V. and Bach Cuadra, M.
+               and Tercier, P.-A. and Allal, A. S. and Thiran, J.-Ph.},
+  title     = {Active Contour-Based Segmentation of Head and Neck with
+               Adaptive Atlas Selection},
+  booktitle = {MICCAI Workshop on 3D Segmentation Challenge for Clinical
+               Applications},
+  address   = {London, UK},
+  year      = {2009},
+  url       = {http://infoscience.epfl.ch/record/140469},
+  pdf       = {http://infoscience.epfl.ch/record/140469/files/paper_workshop_MICCAI09_R3.pdf?version=1}
+}
+
+@inproceedings{bachcuadra2009eye,
+  code      = {C3},
+  author    = {Bach Cuadra, M. and Gorthi, S. and Karahanoglu, F. I.
+               and Salvador, F. and Pica, A. and Do, H. P. and Balmer, A.
+               and Munier, F. and Thiran, J.-Ph.},
+  title     = {Model-based Segmentation and Image Fusion of 3D Computed
+               Tomography and 3D Ultrasound of the Eye for Radiotherapy
+               Planning},
+  booktitle = {VIPIMAGE},
+  address   = {Porto, Portugal},
+  year      = {2009},
+  url       = {http://infoscience.epfl.ch/record/138683},
+  pdf       = {http://infoscience.epfl.ch/record/138683/files/meribach_vipimage09.pdf?version=1}
+}
+
+@inproceedings{duay2008hierarchical,
+  code      = {C2},
+  author    = {Duay, V. and Houhou, N. and Gorthi, S. and Allal, A. S.
+               and Thiran, J.-Ph.},
+  title     = {Hierarchical Image Registration with an Active
+               Contour-Based Atlas Registration Model},
+  booktitle = {16th European Signal Processing Conference (EUSIPCO)},
+  address   = {Lausanne, Switzerland},
+  year      = {2008},
+  url       = {http://infoscience.epfl.ch/record/126352},
+  pdf       = {http://infoscience.epfl.ch/record/126352/files/ref_5.pdf?version=2}
+}
+
+@inproceedings{gorthi2005mems,
+  code      = {C1},
+  author    = {Gorthi, S. and Mohanty, A. and Chatterjee, A.},
+  title     = {MEMS Parallel Plate Actuators: Pull-in, Pull-out and
+               Other Transitions},
+  booktitle = {International Conference on MEMS and Semiconductor
+               Nanotechnology},
+  address   = {IIT Kharagpur, India},
+  year      = {2005},
+  url       = {http://infoscience.epfl.ch/record/125054},
+  pdf       = {http://infoscience.epfl.ch/record/125054/files/mems_beyond_pullin.pdf?version=2}
+}
+
+
+% ======================  BOOK CHAPTERS  ==============================
+
+@incollection{bachcuadra2011eye,
+  code      = {B1},
+  author    = {Bach Cuadra, M. and Gorthi, S. and Karahanoglu, F. I.
+               and Paquier, B. and Pica, A. and Do, H. P. and Balmer, A.
+               and Munier, F. and Thiran, J.-Ph.},
+  title     = {Model-based Segmentation and Fusion of 3D Computed
+               Tomography and 3D Ultrasound of the Eye for Radiotherapy
+               Planning},
+  booktitle = {Computational Vision and Medical Image Processing},
+  series    = {Computational Methods in Applied Sciences},
+  volume    = {19},
+  publisher = {Springer},
+  year      = {2011},
+  url       = {http://infoscience.epfl.ch/record/153359},
+  doi       = {10.1007/978-94-007-0011-6_14},
+  pdf       = {http://miplab.epfl.ch/karahanoglu/papers/vipimage_book2011.pdf}
+}
+
+
+% =========================  THESES  ==================================
+
+@phdthesis{gorthi2013thesis,
+  code   = {PhD},
+  author = {Gorthi, S.},
+  title  = {Multi Atlas Fusion Methods for Medical Image Segmentation},
+  school = {EPFL, Lausanne, Switzerland},
+  year   = {2013},
+  note   = {Supervisor: J.-Ph. Thiran},
+  url    = {http://infoscience.epfl.ch/record/186757},
+  pdf    = {http://infoscience.epfl.ch/record/186757/files/EPFL_TH5747.pdf?version=1}
+}
+
+@mastersthesis{gorthi2006thesis,
+  code   = {MS},
+  author = {Gorthi, S.},
+  title  = {Characterization of MEMS Electrostatic Actuators Beyond Pull-In},
+  school = {Indian Institute of Science, Bangalore},
+  year   = {2006},
+  note   = {Supervisor: A. Mohanty},
+  url    = {http://infoscience.epfl.ch/record/202061},
+  pdf    = {http://infoscience.epfl.ch/record/202061/files/Masters_Thesis_Subrahmanyam_Gorthi.pdf?version=1}
+}
+
+
+% ====================  TECHNICAL REPORTS  ============================
+
+@techreport{gorthi2011gpu,
+  code        = {T1},
+  author      = {Gorthi, S. and Le Carvennec, A. and Copponnex, H.
+                 and Bresson, X. and Thiran, J.-Ph.},
+  title       = {GPU-accelerated Convex Multi-phase Image Segmentation},
+  institution = {EPFL},
+  year        = {2011},
+  url         = {http://infoscience.epfl.ch/record/169416},
+  pdf         = {http://infoscience.epfl.ch/record/169416/files/Tech-Report-GPU-Convex-Segmentation.pdf?version=1}
+}
+
+
+% ==================  OTHER PRESENTATIONS  ============================
+
+@misc{gorthi2010kitware,
+  code         = {P1},
+  author       = {Gorthi, S. and Bach Cuadra, M. and Thiran, J.-Ph.},
+  title        = {Exporting Contours to DICOM-RTSTRUCT},
+  howpublished = {Kitware Newsletter},
+  year         = {2010},
+  url          = {http://infoscience.epfl.ch/record/164334},
+  pdf          = {http://infoscience.epfl.ch/record/164334/files/Gorthi-Kitware-News-Letter.pdf?version=1}
+}
+
+@misc{pica2011retinoblastoma,
+  code         = {P2},
+  author       = {Pica, A. and Karahanoglu, F. I. and Ciurte, A.-R.
+                  and Gorthi, S. and Balmer, A. and Munier, F.
+                  and Thiran, J.-P. and Bach Cuadra, M.},
+  title        = {3D Ultrasound Tumor Segmentation and Fusion with CT for
+                  Stereotactic Radiation Therapy Planning of Retinoblastoma},
+  howpublished = {10th Biennial Congress and Exhibition of the
+                  International Stereotactic Radiosurgery Society},
+  address      = {Paris, France},
+  year         = {2011},
+  url          = {https://infoscience.epfl.ch/handle/20.500.14299/65428}
+}
