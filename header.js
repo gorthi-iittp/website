@@ -16,8 +16,13 @@
    NAME / LINE1 / LINE2   the text on the left.
    MARK_FULL              the full lockup, shown on the right on screens
                           wide enough for its two lines to be legible.
-   MARK                   the mark alone, used in its place on phones.
-                          Set either to '' to show nothing there.
+   MARK                   the mark alone, used in its place on phones,
+                          where it is followed by EXPANSION as real
+                          text. Set either to '' to show nothing there.
+   EXPANSION              the words of the lockup, set as text under the
+                          mark on phones. Inside the lockup they are
+                          drawn in the picture and shrink with it; as
+                          text they stay sharp at any size. '' for none.
    HOME                   where the header links to; '' for no link.
    RULE                   true draws a hairline under the header.
 
@@ -41,6 +46,7 @@ var LINE2 = '';
 
 var MARK_FULL = 'https://gorthi-iittp.github.io/website/logo/samip-full-lockup.svg';
 var MARK      = 'https://gorthi-iittp.github.io/website/logo/samip-lockup.svg';
+var EXPANSION = 'Signal Analysis and Medical Image Processing Lab';
 var HOME  = '/';          /* '' for no link */
 var RULE  = true;
 
@@ -66,6 +72,9 @@ var LINE  = '#E4E2DD';    /* the hairline        */
   #sg-header.sg-solo{justify-content:flex-start;}
   #sg-header.sg-solo .sg-mark-full{height:clamp(58px,9.5vw,104px);}
   #sg-header.sg-solo .sg-mark-small{height:46px;}
+  .sg-small{display:none;}
+  .sg-exp{font-size:13px; font-weight:500; color:var(--sub); line-height:1.35;
+          letter-spacing:.005em; margin-top:7px; max-width:30ch;}
   #sg-header a.sg-wrap{display:contents;text-decoration:none;color:inherit;}
   /* sized so the name block and the full lockup sit on ONE row inside a
      940px page: name block ~385px + gap + lockup ~490px                */
@@ -78,11 +87,17 @@ var LINE  = '#E4E2DD';    /* the hairline        */
   .sg-mark-full{height:clamp(52px,6.6vw,70px); width:auto; display:block; flex:none;}
   .sg-mark-small{display:none; height:38px; width:auto; flex:none;}
   @media (max-width:800px){
-    /* below this the lockup's two lines fall under 14px, so the mark
-       alone takes over and the expansion is left to the page text */
+    /* below this the lockup's own two lines fall under 14px, so the mark
+       takes over and the expansion is set as text beneath it, where it
+       stays legible however narrow the screen gets */
     .sg-mark-full{display:none;}
+    .sg-small{display:block;}
     .sg-mark-small{display:block;}
     #sg-header{gap:14px;}
+  }
+  @media (max-width:360px){
+    #sg-header.sg-solo .sg-mark-small{height:40px;}
+    .sg-exp{font-size:12.5px;}
   }
 `;
 
@@ -121,8 +136,11 @@ var LINE  = '#E4E2DD';    /* the hairline        */
                   : '')
               + (MARK_FULL ? '<img class="sg-mark-full" src="' + esc(MARK_FULL)
                    + '" alt="SAMIP \u2014 Signal Analysis and Medical Image Processing Lab">' : '')
-              + (MARK ? '<img class="sg-mark-small" src="' + esc(MARK)
-                   + '" alt="SAMIP Laboratory">' : '');
+              + (MARK ? '<div class="sg-small">'
+                   + '<img class="sg-mark-small" src="' + esc(MARK)
+                   + '" alt="SAMIP Laboratory">'
+                   + (EXPANSION ? '<div class="sg-exp">' + esc(EXPANSION) + '</div>' : '')
+                   + '</div>' : '');
 
     root.innerHTML = HOME
       ? '<a class="sg-wrap" href="' + esc(HOME) + '">' + inner + '</a>'
