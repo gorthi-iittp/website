@@ -31,7 +31,7 @@
    PHONE     a telephone number, or "" for none. Shown as a tel: link.
 
    LINKS     profile links. Each is [ label, address ]. Add Google
-             Scholar, ORCID, GitHub or the lab page here as you get
+             Scholar, ORCID, GitHub or the group page here as you get
              them; the row appears only if the list has something in it.
 
    NOTE      a closing paragraph, or "" for none. A good place to say
@@ -138,7 +138,7 @@
   /* Example, if you want to head off the commonest email you get:
 
      var NOTE = "Writing about a position? Please say which area of the "
-              + "lab&rsquo;s work interests you and why, and attach a CV. "
+              + "group&rsquo;s work interests you and why, and attach a CV. "
               + "I read every message, but a note that could have been "
               + "sent to anyone will not get a reply.";                   */
 
