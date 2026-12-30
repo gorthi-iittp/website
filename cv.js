@@ -22,11 +22,9 @@
                  where: institution, department, place
                  who:   supervisor, or "" }
 
-   PUBS      the three publication counts. These are the only numbers
-             on the page that are typed rather than worked out, and the
-             same figures appear on the Publications page - so when a
-             paper comes out, change them in BOTH places, or the two
-             pages will disagree.
+   PUBS_PAGE where the Publications page lives. The CV carries no
+             publication counts of its own - the list, and any counting
+             of it, belongs on that page.
 
    REVIEWS   the line introducing the journal list.
    JOURNALS  the journals reviewed for.
@@ -88,13 +86,6 @@
   .cv-who{font-family:var(--sans);font-size:12.5px;color:var(--ink3);margin-top:3px;}
 
   /* ---------- publication counts ---------- */
-  .cv-pubs{display:flex;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);
-           border-radius:4px;overflow:hidden;margin:18px 0 12px;}
-  .cv-pub{flex:1 1 128px;padding:16px 20px;border-right:1px solid var(--line);}
-  .cv-pub:last-child{border-right:none;}
-  .cv-pn{font-family:var(--serif);font-size:33px;line-height:1.05;font-weight:400;
-         letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums;}
-  .cv-pc{font-family:var(--sans);font-size:12px;color:var(--ink3);margin-top:6px;}
   .cv-more{font-family:var(--sans);font-size:14px;font-weight:500;}
 
   /* ---------- reviewing ---------- */
@@ -105,7 +96,7 @@
   .cv-venues{font-size:15.5px;line-height:1.55;color:var(--ink2);margin:14px 0 0;}
 
   @media (max-width:620px){
-    .cv-h1{font-size:28px;} .cv-pn{font-size:28px;}
+    .cv-h1{font-size:28px;}
     .cv-row{grid-template-columns:1fr;gap:2px;}
     .cv-jl{columns:1;}
   }
@@ -180,13 +171,6 @@
       who:"Dr. Atanu Mohanty" }
   ];
 
-  /* The same three figures appear on the Publications page.
-     When a paper comes out, change them in BOTH places.            */
-  var PUBS = [
-    [17, "Peer-reviewed<br>journal papers"],
-    [27, "Conference<br>papers"],
-    [ 1, "Book<br>chapter"]
-  ];
   var PUBS_PAGE = "/publications.html";
 
   var JOURNALS = [
@@ -247,10 +231,6 @@
     h.push(entries(POSITIONS));
 
     h.push(section('pub', 'Publications'));
-    h.push('<div class="cv-pubs">' + PUBS.map(function(p){
-      return '<div class="cv-pub"><div class="cv-pn">' + p[0] + '</div>'
-           + '<div class="cv-pc">' + p[1] + '</div></div>';
-    }).join('') + '</div>');
     h.push('<a class="cv-more" href="' + PUBS_PAGE + '">'
          + 'The full list is on the Publications page &rarr;</a>');
 
@@ -263,6 +243,7 @@
     if (VENUES) h.push('<p class="cv-venues">' + VENUES + '</p>');
 
     root.innerHTML = h.join('');
+
 
     /* light / dark from the host page's background */
     var el = root, bg = '';
