@@ -89,7 +89,6 @@
   .pb-bar select{font:inherit;padding:5px 9px;border:1px solid var(--line);
                  border-radius:4px;background:var(--surface);color:var(--ink);}
   .pb-count{margin-left:auto;color:var(--ink3);}
-  .pb-dl{font-weight:500;}
 
   /* ---------- sections ---------- */
   .pb-sec{display:flex;align-items:baseline;gap:10px;margin:38px 0 4px;
@@ -255,7 +254,6 @@
         + '<select id="pb-year"><option value="all">All years</option>'
         +   years.map(function(y){ return '<option>' + y + '</option>'; }).join('')
         + '</select>'
-        + '<a class="pb-dl" href="' + BIB + '" download>Download BibTeX &darr;</a>'
         + (SCHOLAR ? '<a href="' + SCHOLAR + '" target="_blank" rel="noopener">'
                    + 'Google Scholar &rarr;</a>' : '')
         + '<span class="pb-count"></span></div>');
