@@ -16,7 +16,7 @@ Weebly's code box.
 | `publications.js` | Publications | `publications.html` |
 | `bib.js` | &mdash; | BibTeX parser and IEEE formatter, used by `publications.js` |
 | `publications.bib` | &mdash; | every paper; the source of truth for the list |
-| `pdf/` | &mdash; | full-text PDFs that used to live on Weebly |
+| `pdfs/` | &mdash; | full-text PDFs that used to live on Weebly |
 | `teaching.js` | Teaching | `teaching.html` |
 | `research.js` | Research | `research.html` |
 | `demos.js` | Teaching Demos | `teaching-demos.html` |
