@@ -118,7 +118,7 @@
   var PHOTO = "https://gorthi-iittp.github.io/website/img/subrahmanyam-gorthi.jpg";
 
   var PITCH = [
-    "I lead the <b>SAMIP Laboratory</b> &mdash; Signal Analysis and Medical Image "
+    "I lead the <b>SAMIP Group</b> &mdash; Signal Analysis and Medical Image "
   + "Processing &mdash; where the work sits at the intersection of medical imaging, "
   + "machine learning and signal processing.",
 
