@@ -17,6 +17,10 @@
    NAME      your name, as the page should show it.
    ROLE      the two lines under it.
    PHOTO     the address of your photograph, or "" for no photograph.
+             Keep the file in the repo, under img/, so the page does not
+             depend on anything outside it. If the picture cannot be
+             loaded the page simply closes up around it, rather than
+             showing a broken-image icon.
 
    PITCH     the opening paragraphs - what the work is about. One
              string each. This is the first thing anybody reads, so
@@ -111,8 +115,7 @@
   var ROLE  = "Associate Professor, Department of Electrical Engineering<br>"
             + "Indian Institute of Technology Tirupati";
 
-  var PHOTO = "https://subrahmanyamgorthi.weebly.com/uploads/5/6/6/7/5667191/"
-            + "editor/subrahmanyam-gorthi.jpg";
+  var PHOTO = "https://gorthi-iittp.github.io/website/img/subrahmanyam-gorthi.jpg";
 
   var PITCH = [
     "I lead the <b>SAMIP Laboratory</b> &mdash; Signal Analysis and Medical Image "
@@ -183,7 +186,8 @@
 
     /* --- opening --- */
     h.push('<div class="hp-top">'
-      + (PHOTO ? '<div class="hp-photo"><img src="' + PHOTO + '" alt="' + NAME + '"></div>' : '')
+      + (PHOTO ? '<div class="hp-photo"><img src="' + PHOTO + '" alt="' + NAME + '" '
+               +   'onerror="this.parentNode.style.display=\'none\'"></div>' : '')
       + '<div>'
       +   '<h1 class="hp-name">' + NAME + '</h1>'
       +   '<p class="hp-role">' + ROLE + '</p>'
