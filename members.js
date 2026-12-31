@@ -137,7 +137,7 @@
   function build(root){
   /* ========================= EDIT FROM HERE ========================= */
 
-  var HEADER = "https://gorthi-iittp.github.io/website/header.js?v=2";
+  var HEADER = "https://gorthi-iittp.github.io/website/header.js?v=3";
 
   var INTRO  = "Students and project staff of the group, in the Department of "
              + "Electrical Engineering, IIT Tirupati.";

@@ -96,7 +96,7 @@
   function build(root){
   /* ========================= EDIT FROM HERE ========================= */
 
-  var HEADER = "https://gorthi-iittp.github.io/website/header.js?v=2";
+  var HEADER = "https://gorthi-iittp.github.io/website/header.js?v=3";
 
   var INTRO  = "Short, hands-on demos that run in the browser &mdash; nothing to "
              + "install. Each opens in a new tab.";

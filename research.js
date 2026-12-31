@@ -112,7 +112,7 @@ var PITCH = [
 /* The header (the SAMIP lockup) is drawn by header.js, so its markup and
    the logo URLs live in ONE file and this page needs ONE embed. Change
    the logo there, not here. Set HEADER to '' to leave the header off.  */
-var HEADER = 'https://gorthi-iittp.github.io/website/header.js?v=2';
+var HEADER = 'https://gorthi-iittp.github.io/website/header.js?v=3';
 
 var THEMES = [
   { k:'t1', title:'Low-dose and cone-beam CT reconstruction',

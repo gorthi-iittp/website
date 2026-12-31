@@ -207,7 +207,7 @@
   /* The header (the SAMIP lockup) is drawn by header.js, so its markup
      and the logo URLs live in ONE file and this page needs ONE embed.
      Change the logo there, not here. Set to '' for no header.          */
-  var HEADER  = "https://gorthi-iittp.github.io/website/header.js?v=2";
+  var HEADER  = "https://gorthi-iittp.github.io/website/header.js?v=3";
 
   var SINCE   = 2016;
   var CURRENT = "Jan-June 2027";     /* semester marked as current      */

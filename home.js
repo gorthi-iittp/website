@@ -109,7 +109,7 @@
   function build(root){
   /* ========================= EDIT FROM HERE ========================= */
 
-  var HEADER = "https://gorthi-iittp.github.io/website/header.js?v=2";
+  var HEADER = "https://gorthi-iittp.github.io/website/header.js?v=3";
 
   var NAME  = "Subrahmanyam Gorthi";
   var ROLE  = "Associate Professor, Department of Electrical Engineering<br>"
