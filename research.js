@@ -94,8 +94,8 @@
   .rp-about summary::before{content:'+ ';font-weight:600;}
   .rp-about[open] summary::before{content:'\\2212\\00a0';}
   .rp-about summary:hover{color:var(--ink2);text-decoration:underline;}
-  .rp-about p{font-family:var(--serif);font-size:15.5px;line-height:1.6;
-              color:var(--ink2);max-width:60ch;margin:9px 0 0;}
+  .rp-about p{font-family:var(--serif);font-size:15.5px;line-height:1.62;
+              color:var(--ink2);max-width:62ch;margin:11px 0 0;}
 
   .rp-more{display:flex;flex-wrap:wrap;gap:10px 26px;margin:46px 0 0;
            padding-top:20px;border-top:1px solid var(--line);}
@@ -225,10 +225,23 @@ var THEMES = [
 var SECTION_TITLE = 'Research themes';
 
 var ABOUT_LABEL = 'About the name and the mark';
-var ABOUT = 'SAMIP &mdash; \u0938\u092e\u0940\u092a, Sanskrit for <i>near</i>. '
-          + 'The mark is a scanner&rsquo;s orbit: the source above, the detector '
-          + 'below, and between them the sinusoid a single point traces in the '
-          + 'sinogram.';
+var ABOUT = [
+  'SAMIP stands for Signal Analysis and Medical Image Processing. Said '
++ 'aloud it is \u0938\u092e\u0940\u092a, Sanskrit for <i>near</i>.',
+
+  'The mark is the shape of a measurement: something above that sends, '
++ 'something below that receives, and between them the signal that passes. '
++ 'That is the diagram behind all of the group&rsquo;s work, whatever the signal '
++ 'is &mdash; an X-ray beam, a spoken word, the electrical activity of a brain. The arcs are navy for the '
+  + 'instrument, the curve crimson for the signal.',
+
+  'In computed tomography the two arcs are the gantry &mdash; the X-ray source and '
++ 'the detector array, sweeping one circle &mdash; and the curve is the sinogram '
++ 'trace, the path a single point in the body draws as the gantry rotates. '
++ 'The sinogram is what the scanner actually measures; recovering the image '
++ 'from it, in its many forms, is much of what the group works on. Read the '
+  + 'curve another way and it is a person lying inside the gantry.'
+];
 
 var LINKS = [
   {href:'/publications.html', label:'All publications',  note:'Full list of journal and conference papers'},
@@ -265,9 +278,10 @@ var LINKS = [
            + '<span>' + l.note + '</span></div>';
     }).join('') + '</div>');
 
-    if (ABOUT) {
+    if (ABOUT.length) {
       h.push('<details class="rp-about"><summary>' + ABOUT_LABEL + '</summary>'
-           + '<p>' + ABOUT + '</p></details>');
+           + ABOUT.map(function(t){ return '<p>' + t + '</p>'; }).join('')
+           + '</details>');
     }
 
     root.innerHTML = h.join('');
