@@ -19,6 +19,10 @@
    MARK                   the mark alone, used in its place on phones,
                           where it is followed by EXPANSION as real
                           text. Set either to '' to show nothing there.
+   ABOUT                  the tooltip shown when the pointer rests on the
+                          mark. '' for none. Touch devices have no hover,
+                          so treat this as a bonus for desktop readers,
+                          not the main route to the explanation.
    GLOSS                  समीप् on its own, shown beside the mark on
                           phones. It is cut from the full lockup, so the
                           letterforms match exactly and do not depend on
@@ -50,6 +54,10 @@ var LINE2 = '';
 
 var MARK_FULL = 'https://gorthi-iittp.github.io/website/logo/samip-full-lockup.svg';
 var MARK      = 'https://gorthi-iittp.github.io/website/logo/samip-lockup.svg';
+var ABOUT     = 'SAMIP \u2014 \u0938\u092e\u0940\u092a, Sanskrit for near. '
+              + 'The mark is a scanner\u2019s orbit: the source above, the detector '
+              + 'below, and between them the sinusoid a single point traces in the '
+              + 'sinogram.';
 var GLOSS     = 'https://gorthi-iittp.github.io/website/logo/samip-gloss.svg';
 var EXPANSION = 'Signal Analysis and Medical Image Processing Group';
 var HOME  = '/';          /* '' for no link */
@@ -134,6 +142,7 @@ var LINE  = '#E4E2DD';    /* the hairline        */
       (MOUNT || document.body).appendChild(root);
     }
 
+    var tip = ABOUT ? ' title="' + esc(ABOUT) + '"' : '';
     var hasText = !!(NAME || LINE1 || LINE2);
     root.className = hasText ? '' : 'sg-solo';
 
@@ -146,14 +155,14 @@ var LINE  = '#E4E2DD';    /* the hairline        */
                         : '')
                     + '</div>'
                   : '')
-              + (MARK_FULL ? '<img class="sg-mark-full" src="' + esc(MARK_FULL)
+              + (MARK_FULL ? '<img class="sg-mark-full"' + tip + ' src="' + esc(MARK_FULL)
                    + '" alt="SAMIP \u2014 Signal Analysis and Medical Image Processing Group">' : '')
               + (MARK ? '<div class="sg-small">'
                    + '<div class="sg-smrow">'
-                   +   '<img class="sg-mark-small" src="' + esc(MARK)
+                   +   '<img class="sg-mark-small"' + tip + ' src="' + esc(MARK)
                    +     '" alt="SAMIP Group">'
                    +   (GLOSS ? '<span class="sg-rule"></span>'
-                             + '<img class="sg-gloss" src="' + esc(GLOSS)
+                             + '<img class="sg-gloss"' + tip + ' src="' + esc(GLOSS)
                              + '" alt="" aria-hidden="true">' : '')
                    + '</div>'
                    + (EXPANSION ? '<div class="sg-exp">' + esc(EXPANSION) + '</div>' : '')
