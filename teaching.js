@@ -357,8 +357,8 @@
   + '<p class="tp-lede">Courses and laboratories taught in '
   + 'Electrical&nbsp;Engineering at IIT&nbsp;Tirupati since ' + SINCE + '.</p></div>'
   + '<div class="tp-stats">'
-    + tile(keys.length - nLabs, "Courses") + tile(nLabs, "Laboratories")
-    + tile(nOffer, "Offerings") + tile(semOrder.length, "Semesters")
+    + tile(keys.length - nLabs, "Distinct Courses") + tile(nLabs, "Distinct Labs")
+    + tile(nOffer, "Total Offerings") + tile(semOrder.length, "Semesters")
     + tile(VIDEOS.length, "Recorded series")
     + '</div>');
 
