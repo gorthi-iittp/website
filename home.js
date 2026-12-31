@@ -32,6 +32,9 @@
    BIO       the background paragraphs: role, earlier posts, degrees.
              These come after the work, deliberately.
 
+   ABOUT     the note at the foot explaining the name and the mark. It
+             sits behind a disclosure, so it costs the page nothing until
+             somebody wants it. Set ABOUT to '' to leave it out.
    LINKS     the row at the foot. Each is [ label, address ].
 
    Nothing below the "EDIT TO HERE" marker needs touching, ever.
@@ -95,6 +98,17 @@
   .hp-bio{font-size:16px;line-height:1.62;color:var(--ink2);max-width:62ch;margin:0 0 11px;}
 
   /* ---------- links ---------- */
+  /* the note about the name, behind a disclosure at the foot */
+  .hp-about{margin:26px 0 0;font-family:var(--sans);}
+  .hp-about summary{font-size:13px;color:var(--ink3);cursor:pointer;
+                    list-style:none;display:inline-block;padding:2px 0;}
+  .hp-about summary::-webkit-details-marker{display:none;}
+  .hp-about summary::before{content:'+ ';font-weight:600;}
+  .hp-about[open] summary::before{content:'\\2212\\00a0';}
+  .hp-about summary:hover{color:var(--ink2);text-decoration:underline;}
+  .hp-about p{font-family:var(--serif);font-size:15.5px;line-height:1.6;
+              color:var(--ink2);max-width:60ch;margin:9px 0 0;}
+
   .hp-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin:34px 0 0;
             padding-top:18px;border-top:1px solid var(--line);}
   .hp-links a{font-family:var(--sans);font-size:14px;font-weight:500;}
@@ -161,6 +175,12 @@
   + "at Nagarjuna University."
   ];
 
+  var ABOUT_LABEL = 'About the name and the mark';
+  var ABOUT = 'SAMIP &mdash; \u0938\u092e\u0940\u092a, Sanskrit for <i>near</i>. '
+            + 'The mark is a scanner&rsquo;s orbit: the source above, the detector '
+            + 'below, and between them the sinusoid a single point traces in the '
+            + 'sinogram.';
+
   var LINKS = [
     ["Research",       "/research.html"],
     ["Publications",   "/publications.html"],
@@ -218,6 +238,12 @@
         return '<a href="' + l[1] + '"' + (ext ? ' target="_blank" rel="noopener"' : '')
              + '>' + l[0] + ' &rarr;</a>';
       }).join('') + '</div>');
+    }
+
+    /* --- about the name and the mark --- */
+    if (ABOUT) {
+      h.push('<details class="hp-about"><summary>' + ABOUT_LABEL + '</summary>'
+           + '<p>' + ABOUT + '</p></details>');
     }
 
     root.innerHTML = h.join('');
