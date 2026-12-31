@@ -342,6 +342,7 @@
     });
     var keys    = Object.keys(stat),
         nLabs   = keys.filter(function(k){ return /Laborator/i.test(CATALOG[k].n); }).length,
+        nOffer  = TAUGHT.length,
         nPages  = VIDEOS.filter(function(v){ return v.page; }).length,
         nAreas  = THEMES.filter(function(t){
                     return keys.some(function(k){ return CATALOG[k].t === t[0]; }); }).length,
@@ -357,7 +358,8 @@
   + 'Electrical&nbsp;Engineering at IIT&nbsp;Tirupati since ' + SINCE + '.</p></div>'
   + '<div class="tp-stats">'
     + tile(keys.length - nLabs, "Courses") + tile(nLabs, "Laboratories")
-    + tile(semOrder.length, "Semesters") + tile(VIDEOS.length, "Recorded series")
+    + tile(nOffer, "Offerings") + tile(semOrder.length, "Semesters")
+    + tile(VIDEOS.length, "Recorded series")
     + '</div>');
 
     /* ---------------- 1. recorded courses ---------------- */
