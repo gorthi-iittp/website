@@ -55,9 +55,9 @@ var LINE2 = '';
 var MARK_FULL = 'https://gorthi-iittp.github.io/website/logo/samip-full-lockup.svg';
 var MARK      = 'https://gorthi-iittp.github.io/website/logo/samip-lockup.svg';
 var ABOUT     = 'SAMIP \u2014 \u0938\u092e\u0940\u092a, Sanskrit for near. '
-              + 'The mark is a scanner\u2019s orbit: the source above, the detector '
-              + 'below, and between them the sinusoid a single point traces in the '
-              + 'sinogram.';
+              + 'The mark is the shape of a measurement: a source above, a '
+              + 'receiver below, and the signal passing between them. In CT '
+              + 'they are the gantry, and the curve is the sinogram trace.';
 var GLOSS     = 'https://gorthi-iittp.github.io/website/logo/samip-gloss.svg';
 var EXPANSION = 'Signal Analysis and Medical Image Processing Group';
 var HOME  = '/';          /* '' for no link */
