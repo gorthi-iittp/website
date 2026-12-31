@@ -22,6 +22,9 @@
                papers representative work: t=title, v=venue, y=year
              To add a theme, copy a block and add a matching colour
              variable in the CSS. To reorder, move the block.
+   ABOUT     the note at the foot explaining the name and the mark. It
+             sits behind a disclosure, so it costs the page nothing until
+             somebody wants it. Set ABOUT to '' to leave it out.
    LINKS     the row of links at the foot of the page.
 
    Paper titles are quoted as published, so they keep US spelling
@@ -83,6 +86,17 @@
   .rp-papers .v{color:var(--ink3);font-style:italic;}
 
   /* ---------- footer links ---------- */
+  /* the note about the name, behind a disclosure at the foot */
+  .rp-about{margin:26px 0 0;font-family:var(--sans);}
+  .rp-about summary{font-size:13px;color:var(--ink3);cursor:pointer;
+                    list-style:none;display:inline-block;padding:2px 0;}
+  .rp-about summary::-webkit-details-marker{display:none;}
+  .rp-about summary::before{content:'+ ';font-weight:600;}
+  .rp-about[open] summary::before{content:'\\2212\\00a0';}
+  .rp-about summary:hover{color:var(--ink2);text-decoration:underline;}
+  .rp-about p{font-family:var(--serif);font-size:15.5px;line-height:1.6;
+              color:var(--ink2);max-width:60ch;margin:9px 0 0;}
+
   .rp-more{display:flex;flex-wrap:wrap;gap:10px 26px;margin:46px 0 0;
            padding-top:20px;border-top:1px solid var(--line);}
   .rp-more a{font-family:var(--sans);font-size:14px;font-weight:500;}
@@ -210,6 +224,12 @@ var THEMES = [
 
 var SECTION_TITLE = 'Research themes';
 
+var ABOUT_LABEL = 'About the name and the mark';
+var ABOUT = 'SAMIP &mdash; \u0938\u092e\u0940\u092a, Sanskrit for <i>near</i>. '
+          + 'The mark is a scanner&rsquo;s orbit: the source above, the detector '
+          + 'below, and between them the sinusoid a single point traces in the '
+          + 'sinogram.';
+
 var LINKS = [
   {href:'/publications.html', label:'All publications',  note:'Full list of journal and conference papers'},
   {href:'/group-members.html',label:'Group members',     note:'Current and past students'},
@@ -244,6 +264,11 @@ var LINKS = [
       return '<div><a href="' + l.href + '">' + l.label + ' &rarr;</a>'
            + '<span>' + l.note + '</span></div>';
     }).join('') + '</div>');
+
+    if (ABOUT) {
+      h.push('<details class="rp-about"><summary>' + ABOUT_LABEL + '</summary>'
+           + '<p>' + ABOUT + '</p></details>');
+    }
 
     root.innerHTML = h.join('');
 
