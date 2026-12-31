@@ -109,7 +109,7 @@
            text-wrap:balance;}
   .tp-stats{display:flex;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);
             border-radius:4px;overflow:hidden;margin:26px 0 46px;}
-  .tp-stat{flex:1 1 112px;padding:16px 20px;border-right:1px solid var(--line);}
+  .tp-stat{flex:1 0 138px;padding:16px 20px;border-right:1px solid var(--line);}
   .tp-stat:last-child{border-right:none;}
   .tp-n{font-family:var(--serif);font-size:33px;line-height:1.05;font-weight:400;
         letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums;color:var(--ink);}
@@ -198,6 +198,7 @@
     .tp-h1{font-size:28px;} .tp-n{font-size:28px;}
     .tp-sem{grid-template-columns:1fr;gap:2px;}
     .tp-times{margin-left:0;width:100%;}
+    .tp-stat{flex-basis:120px;padding:14px 12px;}
   }
 `;
 
